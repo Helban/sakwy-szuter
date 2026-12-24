@@ -15,5 +15,8 @@
 	"port": 8870,
 	"mappings": {
 		"wp-content/site-content": "./content"
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp theme activate szuter"
 	}
 }

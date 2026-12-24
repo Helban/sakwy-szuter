@@ -24,7 +24,7 @@
 }
 
 /* In a low window the sky goes first, then a little of the road. */
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
 
 	.packed-bike__frame {
 		inset-block-end: clamp(-9vw, calc((100svh - 6.7rem - 56.25vw) * 0.35), 0px);
@@ -42,6 +42,7 @@
 	position: absolute;
 	left: var(--wide-x);
 	top: var(--wide-y);
+	z-index: 1;
 	translate: -50% -50%;
 	min-width: 2.75rem;
 	padding: 0.6rem 0.75rem;
@@ -114,7 +115,7 @@
 	line-height: 1.45;
 }
 
-.bag-card form {
+.bag-card :is(form, .bag-card__row) {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -195,7 +196,7 @@
 	outline-offset: 2px;
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 999.98px) {
 
 	.packed-bike__photo {
 		height: auto;
@@ -251,7 +252,7 @@
 	}
 }
 
-@media (min-width: 560px) and (max-width: 899.98px) {
+@media (min-width: 600px) and (max-width: 999.98px) {
 
 	.packed-bike__photo {
 		aspect-ratio: 1 / 1.05;

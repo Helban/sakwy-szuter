@@ -114,6 +114,33 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 		);
 	}
 
+	public function test_colours_of_one_bag_count_together(): void {
+		$product = current( $this->create_order()->get_items() )->get_product();
+		WC()->cart->add_to_cart( $product->get_id(), 3, 0, array(), array( 'colour' => 'orange' ) );
+		WC()->cart->add_to_cart( $product->get_id(), 3, 0, array(), array( 'colour' => 'olive' ) );
+		wc_clear_notices();
+
+		do_action( 'woocommerce_check_cart_items' );
+
+		$this->assertSame( 1, wc_notice_count( 'error' ) );
+	}
+
+	public function test_shared_link_carries_no_price(): void {
+		$tags = apply_filters(
+			'woocommerce_open_graph_tags',
+			array(
+				array( 'og:title' => 'Torba' ),
+				array(
+					'product:price:amount'   => '219',
+					'product:price:currency' => 'PLN',
+				),
+			),
+			null
+		);
+
+		$this->assertSame( array( array( 'og:title' => 'Torba' ), array() ), $tags );
+	}
+
 	public function test_comments_are_closed_also_where_the_page_allows_them(): void {
 		$post_id = self::factory()->post->create( array( 'comment_status' => 'open' ) );
 

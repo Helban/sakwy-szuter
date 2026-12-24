@@ -1,6 +1,5 @@
-const bike = document.querySelector( '.packed-bike' );
-const prices = [ ...bike.querySelectorAll( '.packed-bike__price' ) ];
-const cards = [ ...bike.querySelectorAll( '.bag-card' ) ];
+const prices = [ ...document.querySelectorAll( '.packed-bike__price' ) ];
+const cards = [ ...document.querySelectorAll( '.bag-card' ) ];
 
 const show = ( bag ) => {
 	cards.forEach( ( card ) => ( card.hidden = card.dataset.bag !== bag ) );
@@ -31,8 +30,13 @@ prices.forEach( ( price ) =>
 
 // A sentence under the sizes instead of the browser's own bubble, which covers the price.
 cards.forEach( ( card ) => {
-	const form = card.querySelector( 'form' );
 	const hint = card.querySelector( '.bag-card__hint' );
+
+	if ( ! hint ) {
+		return;
+	}
+
+	const form = card.querySelector( 'form' );
 
 	form.noValidate = true;
 	form.addEventListener( 'submit', ( event ) => {

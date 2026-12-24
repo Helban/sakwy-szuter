@@ -15,6 +15,9 @@ is ever sent.
     npx wp-env run cli wp eval-file wp-content/site-content/seed-products.php --user=admin
     npx wp-env run cli wp eval-file wp-content/site-content/seed-pages.php --user=admin
 
+The scripts in `content` are for a new shop. Run again, they bring back prices, stock, texts, delivery and settings from
+the files, over whatever was changed in the dashboard.
+
 BLIK shows up in the checkout once `wp-config.php` has the secret key of a Stripe sandbox:
 
     define( 'BLIK_SANDBOX_STRIPE_KEY', 'sk_test_...' );
@@ -37,6 +40,7 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 
     npm run lint && composer lint
     npm run env:test && composer test
+    npx playwright install chromium
     npm run test:browser      # orders in the shop from env:start, needs the Stripe key
 
 ## Business rules and traps
@@ -51,7 +55,10 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
   would go around the limit.
 - Products go back on the shelf after an hour, orders are deleted after a day together with the customer's row in the
   WooCommerce reports, an abandoned form a day after the last visit. Comments are closed. The IP address and the browser are never saved.
-- Search engines get no product data with prices, because nobody can buy here. Account names are hidden from visitors.
+- On a server, call `wp cron event run --due-now` from the system's cron every 15 minutes. Without it orders are deleted
+  only when somebody visits, and the privacy policy promises a day.
+- Search engines and shared links get no prices, because nobody can buy here. Account names are hidden from visitors.
+- The bags on the front page photo are found by SKU, in the colour from the photo.
 - The parcel lockers are made up. The InPost map needs a token from an account with company and invoice details.
 - Delivery prices are typed with VAT. WooCommerce's own flat rate wants a price without it.
 - With a parcel locker the street, postcode and town are neither required nor kept.

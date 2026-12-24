@@ -1,6 +1,9 @@
 <?php
 /**
- * Creates the products from products.json. Safe to run again: products are found by their SKU.
+ * Creates the products from products.json, found by their SKU.
+ *
+ * For a new shop. Run again, it makes no duplicates, but brings back every price, description,
+ * photo and stock from the file, over whatever was changed in the dashboard.
  *
  * Run with: wp eval-file seed-products.php --user=admin
  *

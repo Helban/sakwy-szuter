@@ -20,7 +20,13 @@ $szuter_capacity_id = wc_attribute_taxonomy_id_by_name( 'pojemnosc' );
 <div class="wp-block-woocommerce-product-filter-removable-chips wc-block-product-filter-removable-chips"></div>
 <!-- /wp:woocommerce/product-filter-removable-chips -->
 
-<!-- wp:woocommerce/product-filter-clear-button /--></div>
+<!-- wp:woocommerce/product-filter-clear-button -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"tagName":"button","className":"wc-block-product-filter-clear-button is-style-outline"} -->
+<div class="wp-block-button wc-block-product-filter-clear-button is-style-outline"><button type="button" class="wp-block-button__link wp-element-button">Wyczyść filtry</button></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- /wp:woocommerce/product-filter-clear-button --></div>
 <!-- /wp:woocommerce/product-filter-active -->
 
 <!-- wp:woocommerce/product-filter-taxonomy {"sortOrder":"menu_order-asc"} -->

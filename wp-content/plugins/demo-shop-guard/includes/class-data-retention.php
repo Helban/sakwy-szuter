@@ -28,7 +28,8 @@ final class Data_Retention {
 	public function register(): void {
 		add_action( 'woocommerce_checkout_create_order', $this->leave_out_connection( ... ) );
 		add_filter( 'wc_session_expiration', static fn (): int => self::KEEP_FOR );
-		add_filter( 'wc_session_expiring', static fn (): int => self::KEEP_FOR - HOUR_IN_SECONDS );
+		// Every visit an hour or more after the last one starts the day anew.
+		add_filter( 'wc_session_expiring', static fn (): int => HOUR_IN_SECONDS );
 		add_action( 'init', $this->schedule( ... ) );
 		add_action( self::HOOK, $this->delete_old_data( ... ) );
 	}
@@ -72,6 +73,8 @@ final class Data_Retention {
 		$this->delete_customer_names();
 		// WooCommerce does this twice a day, which would keep a typed address half a day longer.
 		( new WC_Session_Handler() )->cleanup_sessions();
+		// The counters of orders are named after shortened connection addresses.
+		delete_expired_transients( true );
 	}
 
 	/**

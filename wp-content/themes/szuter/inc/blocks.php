@@ -7,6 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/bag-card.php';
+require_once __DIR__ . '/bags.php';
 require_once __DIR__ . '/packed-bike.php';
 require_once __DIR__ . '/product-facts.php';
 require_once __DIR__ . '/see-also.php';

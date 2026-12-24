@@ -10,7 +10,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own filter, kept for plugins that use it.
-$szuter_message = apply_filters( 'woocommerce_thankyou_order_received_text', __( 'Dziękujemy. Mamy Twoje zamówienie.', 'szuter' ), $order );
+$szuter_message = __( 'Tego zamówienia już nie ma. Zamówienia pokazowe kasujemy po dobie.', 'szuter' );
+
+if ( $order instanceof WC_Order ) {
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own filter, kept for plugins that use it.
+	$szuter_message = apply_filters( 'woocommerce_thankyou_order_received_text', __( 'Dziękujemy. Mamy Twoje zamówienie.', 'szuter' ), $order );
+}
 ?>
 <h1 class="woocommerce-thankyou-order-received"><?php echo wp_kses_post( $szuter_message ); ?></h1>

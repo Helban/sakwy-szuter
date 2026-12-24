@@ -1,6 +1,9 @@
 <?php
 /**
- * Settings of the shop: country, prices, pages, delivery, payments. Safe to run again.
+ * Settings of the shop: country, prices, pages, delivery, payments.
+ *
+ * For a new shop. Run again, it brings back the settings, delivery prices, payment methods and the
+ * three shop pages from this file, over whatever was changed in the dashboard.
  *
  * Run with: wp eval-file shop-settings.php --user=admin
  *

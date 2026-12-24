@@ -7,7 +7,7 @@ test( 'filters narrow the list and can be taken off', async ( { page } ) => {
 	await page.goto( '/sklep/' );
 	await expect( bagNames( page ) ).toHaveCount( 14 );
 
-	await page.getByRole( 'button', { name: 'Filtry' } ).click();
+	await page.getByRole( 'button', { name: 'Filtry', exact: true } ).click();
 	await page.getByRole( 'checkbox', { name: 'W ramę' } ).check();
 	await page.getByRole( 'checkbox', { name: 'oliwkowy' } ).check();
 	await page.getByRole( 'button', { name: 'Zastosuj' } ).click();
@@ -49,6 +49,32 @@ test( 'search finds bags by their name', async ( { page } ) => {
 	await expect(
 		bagNames( page ).filter( { hasText: 'Dolina' } )
 	).toHaveCount( 2 );
+} );
+
+test( 'a filter that leaves one search hit keeps the list', async ( {
+	page,
+} ) => {
+	await page.goto( '/?s=torba&post_type=product' );
+	await page.getByRole( 'button', { name: 'Filtry', exact: true } ).click();
+	await page.getByRole( 'checkbox', { name: 'Brak w magazynie' } ).check();
+	await page.getByRole( 'button', { name: 'Zastosuj' } ).click();
+
+	await expect( bagNames( page ) ).toHaveText( [
+		'Torba podsiodłowa Szczyt',
+	] );
+
+	await page.getByRole( 'button', { name: 'Filtry', exact: true } ).click();
+	await page.getByRole( 'button', { name: 'Wyczyść filtry' } ).click();
+	await page.getByRole( 'button', { name: 'Zastosuj' } ).click();
+	await expect( bagNames( page ) ).toHaveCount( 6 );
+} );
+
+test( 'an order that is gone gets no thanks', async ( { page } ) => {
+	await page.goto( '/kasa/order-received/999999/?key=wc_order_x' );
+
+	await expect( page.getByRole( 'heading', { level: 1 } ) ).toContainText(
+		'Tego zamówienia już nie ma'
+	);
 } );
 
 test( 'a price on the bike opens the card of its bag', async ( { page } ) => {

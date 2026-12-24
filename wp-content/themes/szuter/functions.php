@@ -41,3 +41,7 @@ add_filter(
 	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only compared.
 	static fn ( $address ) => 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ? wc_get_cart_url() : $address
 );
+
+// A search with one hit jumps to the product. After a filter that leaves one bag, the list would
+// load that page into itself and end up empty.
+add_filter( 'woocommerce_redirect_single_search_result', '__return_false' );

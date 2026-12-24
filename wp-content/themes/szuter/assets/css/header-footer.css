@@ -79,7 +79,7 @@
 	font-weight: 600;
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 1299.98px) {
 
 	/* An open search takes its own row; beside the logo it hides the cart. */
 	.site-header {
@@ -99,6 +99,9 @@
 		flex: 1;
 		min-width: 0;
 	}
+}
+
+@media (max-width: 899.98px) {
 
 	.site-header {
 		gap: 0 0.75rem;

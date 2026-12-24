@@ -212,7 +212,8 @@
 	}
 }
 
-@media (min-width: 600px) and (max-width: 899.98px) {
+/* WooCommerce keeps the filters behind a button up to 782px. */
+@media (min-width: 783px) and (max-width: 999.98px) {
 
 	.bags-and-filters {
 		grid-template-columns: 11.5rem minmax(0, 1fr);
@@ -224,7 +225,7 @@
 	}
 }
 
-@media (max-width: 599.98px) {
+@media (max-width: 782.98px) {
 
 	/* The filters and the order of the list share one row under the count. */
 	.bags-and-filters {

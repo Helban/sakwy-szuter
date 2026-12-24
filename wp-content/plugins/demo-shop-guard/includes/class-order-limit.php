@@ -59,11 +59,18 @@ final class Order_Limit {
 	 * Refuses a cart that would empty the shelf.
 	 */
 	private function check_quantities(): void {
+		$pieces = array();
+
 		foreach ( WC()->cart->get_cart() as $cart_item ) {
-			if ( $cart_item['quantity'] > self::MOST_PIECES ) {
+			// Colours and sizes of one bag count together.
+			$pieces[ $cart_item['product_id'] ] = ( $pieces[ $cart_item['product_id'] ] ?? 0 ) + $cart_item['quantity'];
+		}
+
+		foreach ( $pieces as $product_id => $quantity ) {
+			if ( $quantity > self::MOST_PIECES ) {
 				/* translators: 1: most pieces allowed, 2: product name. */
 				$refusal = __( 'W sklepie pokazowym można zamówić najwyżej %1$d szt. jednego produktu. Zmniejsz liczbę: %2$s.', 'demo-shop-guard' );
-				wc_add_notice( sprintf( $refusal, self::MOST_PIECES, $cart_item['data']->get_name() ), 'error' );
+				wc_add_notice( sprintf( $refusal, self::MOST_PIECES, get_the_title( $product_id ) ), 'error' );
 			}
 		}
 	}
