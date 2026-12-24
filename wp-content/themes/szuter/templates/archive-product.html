@@ -1,0 +1,50 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bag-list","layout":{"type":"constrained","contentSize":"84rem"}} -->
+<main class="wp-block-group bag-list"><!-- wp:woocommerce/breadcrumbs /-->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:term-description /-->
+
+<!-- wp:woocommerce/store-notices /-->
+
+<!-- wp:group {"className":"bags-and-filters","layout":{"type":"default"}} -->
+<div class="wp-block-group bags-and-filters"><!-- wp:group {"className":"list-tools","layout":{"type":"default"}} -->
+<div class="wp-block-group list-tools"><!-- wp:woocommerce/product-results-count /-->
+
+<!-- wp:woocommerce/catalog-sorting /--></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"szuter/filters"} /-->
+
+<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"woocommerceAttributes":[],"woocommerceStockStatus":["instock","outofstock","onbackorder"],"taxQuery":{},"isProductCollectionBlock":true,"perPage":24,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":true},"tagName":"div","dimensions":{"widthType":"fill","fixedWidth":""},"displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"convertedFromProducts":false,"queryContextIncludes":["collection"]} -->
+<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
+
+<!-- wp:woocommerce/product-price /-->
+
+<!-- wp:woocommerce/product-stock-indicator /-->
+<!-- /wp:woocommerce/product-template -->
+
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:woocommerce/product-collection-no-results -->
+<!-- wp:paragraph -->
+<p>Żadna torba nie pasuje do tych filtrów. Odznacz jeden z nich albo <a href="/sklep/">zobacz wszystkie torby</a>.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:woocommerce/product-collection-no-results -->
+</div>
+<!-- /wp:woocommerce/product-collection --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

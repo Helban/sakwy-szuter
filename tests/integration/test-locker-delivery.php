@@ -190,14 +190,17 @@ final class Test_Locker_Delivery extends Shop_Test_Case {
 
 	public function test_address_typed_before_choosing_a_locker_is_dropped(): void {
 		$address = array(
-			'billing_address_1' => 'ul. Prawdziwa 1',
-			'billing_postcode'  => '90-001',
-			'billing_city'      => 'Łódź',
+			'billing_address_1'  => 'ul. Prawdziwa 1',
+			'billing_postcode'   => '90-001',
+			'billing_city'       => 'Łódź',
+			'shipping_address_1' => 'ul. Prawdziwa 1',
+			'shipping_postcode'  => '90-001',
+			'shipping_city'      => 'Łódź',
 		);
 
 		$order_form = apply_filters( 'woocommerce_checkout_posted_data', self::TO_LOCKER + $address );
 
-		$this->assertSame( array( '', '', '' ), array_values( array_intersect_key( $order_form, $address ) ) );
+		$this->assertSame( '', implode( '', array_intersect_key( $order_form, $address ) ) );
 	}
 
 	/**

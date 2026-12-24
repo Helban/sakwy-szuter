@@ -1,0 +1,258 @@
+.bag-list > .wp-block-query-title {
+	margin-block: 0.5rem 0;
+}
+
+.bag-list .wp-block-term-description {
+	max-width: 42rem;
+	margin-block: 0.6rem 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.bag-list .wp-block-term-description p {
+	margin: 0;
+}
+
+.bags-and-filters {
+	display: grid;
+	grid-template-columns: 15.5rem minmax(0, 1fr);
+	gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+	align-items: start;
+	margin-block-start: 1.75rem;
+}
+
+.bags-and-filters > * {
+	margin: 0;
+}
+
+.list-tools {
+	grid-column: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.list-tools > * {
+	margin: 0;
+}
+
+.list-tools p {
+	margin: 0;
+	color: var(--quiet);
+}
+
+.list-tools select {
+	min-height: 2.9rem;
+	padding: 0.5rem 0.75rem;
+	border: 2px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--ink);
+	font: 600 1rem/1.2 var(--wp--preset--font-family--text);
+}
+
+.bags-and-filters > .wc-block-product-filters {
+	grid-area: 2 / 1;
+}
+
+.bags-and-filters > .wp-block-woocommerce-product-collection {
+	grid-column: 2;
+}
+
+/* Bags */
+
+.wc-block-product-template.wc-block-product-template {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 2.25rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wc-block-product-template > li {
+	position: relative;
+	width: auto !important;
+	margin: 0 !important;
+}
+
+.wc-block-product-template .wc-block-components-product-image {
+	margin: 0 0 0.8rem;
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: var(--field);
+}
+
+.wc-block-product-template .wc-block-components-product-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1 / 1.08;
+	object-fit: cover;
+	transition: scale 0.35s ease-out;
+}
+
+.wc-block-product-template li:hover img {
+	scale: 1.03;
+}
+
+.wc-block-product-template .wp-block-post-title {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+.wc-block-product-template .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card leads to the bag. */
+.wc-block-product-template .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.wc-block-product-template li:hover .wp-block-post-title a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.wc-block-product-template .wp-block-woocommerce-product-price {
+	margin: 0.3rem 0 0;
+	font-size: 1.0625rem;
+	font-weight: 450;
+}
+
+.wc-block-product-template .wp-block-woocommerce-product-stock-indicator {
+	margin: 0.2rem 0 0;
+	font-weight: 600;
+	text-align: start;
+	color: #7c1f02;
+}
+
+/* Only a bag that cannot be bought needs a word about it. */
+.wc-block-product-template .wc-block-components-product-stock-indicator--in-stock {
+	display: none;
+}
+
+/* Filters */
+
+.wc-block-product-filters h3 {
+	margin: 0 0 0.6rem;
+	font-size: 1.0625rem;
+}
+
+.wc-block-product-filters :is(.wp-block-woocommerce-product-filter-taxonomy, .wp-block-woocommerce-product-filter-attribute, .wp-block-woocommerce-product-filter-price, .wp-block-woocommerce-product-filter-status) {
+	margin: 0;
+	padding-block: 1.1rem;
+	border-block-end: 1px solid var(--line);
+}
+
+.wc-block-product-filter-checkbox-list__label {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-height: 2.5rem;
+	cursor: pointer;
+}
+
+.wc-block-product-filter-checkbox-list__input-wrapper {
+	flex: none;
+}
+
+.wc-block-product-filter-checkbox-list__input-wrapper::before {
+	display: none;
+}
+
+.wc-block-product-filter-checkbox-list__input {
+	width: 1.35rem !important;
+	height: 1.35rem !important;
+	border: 2px solid var(--quiet) !important;
+	border-radius: 4px !important;
+	background: #fff !important;
+}
+
+.wc-block-product-filter-checkbox-list__input:checked {
+	border-color: var(--ink) !important;
+	background: var(--ink) !important;
+}
+
+.wc-block-product-filter-checkbox-list__mark {
+	color: #fff !important;
+}
+
+.wc-block-product-filters__open-overlay {
+	min-height: 2.9rem;
+	padding: 0.5rem 1rem;
+	border: 2px solid var(--ink) !important;
+	border-radius: var(--radius) !important;
+	background: #fff !important;
+	color: var(--ink) !important;
+	font: 700 1rem/1.2 var(--wp--preset--font-family--text);
+}
+
+.wp-block-query-pagination {
+	margin-block-start: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wc-block-product-template img {
+		transition: none !important;
+	}
+}
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+
+	.bags-and-filters {
+		grid-template-columns: 11.5rem minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+
+	.wc-block-product-template.wc-block-product-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 599.98px) {
+
+	/* The filters and the order of the list share one row under the count. */
+	.bags-and-filters {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.9rem 0.75rem;
+	}
+
+	.list-tools {
+		display: contents;
+	}
+
+	.list-tools > :first-child,
+	.bags-and-filters > .wp-block-woocommerce-product-collection {
+		grid-column: 1 / -1;
+	}
+
+	.list-tools > :last-child {
+		grid-area: 2 / 2;
+	}
+
+	.bags-and-filters > .wc-block-product-filters {
+		grid-area: 2 / 1;
+	}
+
+	.list-tools select {
+		width: 100%;
+	}
+
+	.wc-block-product-template.wc-block-product-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem 0.75rem;
+	}
+
+	.wc-block-product-template .wp-block-post-title {
+		font-size: 1rem;
+	}
+}

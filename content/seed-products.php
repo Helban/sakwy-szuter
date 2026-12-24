@@ -10,6 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once __DIR__ . '/media.php';
 
 const SZUTER_ATTRIBUTES = array(
 	'kolor'        => 'Kolor',
@@ -59,48 +60,6 @@ function szuter_term_id( string $name, string $taxonomy, array $args = array() )
 	}
 
 	return (int) $term['term_id'];
-}
-
-/**
- * Puts a photo in the media library once.
- *
- * @param string $name Name of the file without its extension.
- * @param string $alt  What the photo shows.
- */
-function szuter_photo_id( string $name, string $alt ): int {
-	$known = get_posts(
-		array(
-			'post_type'   => 'attachment',
-			'title'       => $name,
-			'numberposts' => 1,
-			'fields'      => 'ids',
-		)
-	);
-
-	if ( $known ) {
-		return $known[0];
-	}
-
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local file.
-	$photo  = file_get_contents( __DIR__ . "/photos/$name.webp" );
-	$upload = wp_upload_bits( "$name.webp", null, $photo );
-
-	if ( $upload['error'] ) {
-		WP_CLI::error( "$name: {$upload['error']}" );
-	}
-
-	$photo_id = wp_insert_attachment(
-		array(
-			'post_title'     => $name,
-			'post_mime_type' => 'image/webp',
-		),
-		$upload['file']
-	);
-
-	wp_update_attachment_metadata( $photo_id, wp_generate_attachment_metadata( $photo_id, $upload['file'] ) );
-	update_post_meta( $photo_id, '_wp_attachment_image_alt', $alt );
-
-	return $photo_id;
 }
 
 /**

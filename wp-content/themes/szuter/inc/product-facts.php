@@ -23,18 +23,3 @@ function szuter_render_product_facts(): string {
 
 	return (string) ob_get_clean();
 }
-
-add_action(
-	'init',
-	static function (): void {
-		register_block_type(
-			'szuter/product-facts',
-			array(
-				'api_version'     => 3,
-				'title'           => __( 'Wymiary i materiał', 'szuter' ),
-				'category'        => 'woocommerce',
-				'render_callback' => 'szuter_render_product_facts',
-			)
-		);
-	}
-);

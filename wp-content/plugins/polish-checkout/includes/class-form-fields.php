@@ -40,6 +40,7 @@ final class Form_Fields {
 	private function reword( string $translation, string $original ): string {
 		return match ( $original ) {
 			'Billing details', 'Billing address', 'Billing &amp; Shipping' => __( 'Twoje dane', 'polish-checkout' ),
+			'Filter products'     => __( 'Filtry', 'polish-checkout' ),
 			'Shipping:'           => __( 'Dostawa:', 'polish-checkout' ),
 			'Proceed to checkout' => __( 'Przejdź do kasy', 'polish-checkout' ),
 			default               => $translation,
@@ -116,6 +117,8 @@ final class Form_Fields {
 		if ( Locker_Shipping::is_among( $order_form['shipping_method'] ?? null ) ) {
 			foreach ( self::ADDRESS_FIELDS as $name ) {
 				$order_form[ $name ] = '';
+				// WooCommerce has already copied the address as the one to send to.
+				$order_form[ str_replace( 'billing_', 'shipping_', $name ) ] = '';
 			}
 		}
 

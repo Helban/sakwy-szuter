@@ -8,10 +8,10 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/assets.php';
+require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/checkout.php';
 require_once __DIR__ . '/inc/descriptions.php';
 require_once __DIR__ . '/inc/photos.php';
-require_once __DIR__ . '/inc/product-facts.php';
 
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
@@ -30,3 +30,6 @@ add_action(
 		add_editor_style( 'style.css' );
 	}
 );
+
+// "Do koszyka" on the front page has to end in the cart, not on the page it was sent to.
+add_filter( 'woocommerce_add_to_cart_redirect', static fn ( $address ) => is_admin() ? $address : wc_get_cart_url() );

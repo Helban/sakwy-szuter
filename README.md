@@ -13,6 +13,7 @@ is ever sent.
     npx wp-env run cli wp language plugin install woocommerce pl_PL
     npx wp-env run cli wp eval-file wp-content/site-content/shop-settings.php --user=admin
     npx wp-env run cli wp eval-file wp-content/site-content/seed-products.php --user=admin
+    npx wp-env run cli wp eval-file wp-content/site-content/seed-pages.php --user=admin
 
 BLIK shows up in the checkout once `wp-config.php` has the secret key of a Stripe sandbox:
 
@@ -28,7 +29,7 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 | `wp-content/plugins/blik-sandbox-gateway` | BLIK through the Stripe sandbox |
 | `wp-content/plugins/demo-shop-guard` | order limit, mail trap, deleting data after a day, notices for visitors |
 | `wp-content/themes/szuter` | the look: templates, styles for each page, photo sizes |
-| `content` | shop settings, products and photos, to be run with WP-CLI |
+| `content` | shop settings, products, information pages and photos, to be run with WP-CLI |
 | `tests/integration` | PHPUnit |
 | `tests/browser` | Playwright, the purchase on a phone |
 

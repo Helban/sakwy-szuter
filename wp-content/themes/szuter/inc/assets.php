@@ -32,6 +32,18 @@ add_action(
 		wp_style_add_data( 'szuter', 'path', get_theme_file_path( 'style.css' ) );
 		szuter_enqueue_style( 'mini-cart' );
 
+		if ( is_front_page() ) {
+			szuter_enqueue_style( 'front' );
+			wp_enqueue_script_module(
+				'szuter-packed-bike',
+				get_theme_file_uri( 'assets/js/packed-bike.js' ),
+				array(),
+				(string) filemtime( get_theme_file_path( 'assets/js/packed-bike.js' ) )
+			);
+		}
+		if ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() ) {
+			szuter_enqueue_style( 'list' );
+		}
 		if ( is_product() ) {
 			szuter_enqueue_style( 'product' );
 		}

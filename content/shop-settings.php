@@ -49,6 +49,7 @@ const SHOP_OPTIONS = array(
 	'default_ping_status'                               => 'closed',
 	'timezone_string'                                   => 'Europe/Warsaw',
 	'date_format'                                       => 'j F Y',
+	'time_format'                                       => 'H:i',
 	'permalink_structure'                               => '/%postname%/',
 	'woocommerce_permalinks'                            => array(
 		'product_base'  => 'produkt',
@@ -66,7 +67,8 @@ const SHOP_PAGES = array(
 		'content' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->',
 	),
 	'shop'     => array(
-		'title'   => 'Sklep',
+		'title'   => 'Wszystkie torby',
+		'slug'    => 'sklep',
 		'content' => '',
 	),
 );
@@ -83,7 +85,7 @@ function szuter_set_up_pages(): void {
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
 				'post_title'   => $page['title'],
-				'post_name'    => sanitize_title( $page['title'] ),
+				'post_name'    => $page['slug'] ?? sanitize_title( $page['title'] ),
 				'post_content' => $page['content'],
 			),
 			true
@@ -185,8 +187,26 @@ function szuter_set_up_vat(): void {
 
 array_map( 'update_option', array_keys( SHOP_OPTIONS ), SHOP_OPTIONS );
 
-// WordPress installs an example post and page.
-array_map( 'wp_delete_post', array( 1, 2 ), array( true, true ) );
+// WordPress and WooCommerce install an example post and pages this shop has its own versions of.
+foreach ( array( 'hello-world', 'sample-page', 'privacy-policy', 'refund_returns', 'my-account' ) as $szuter_example ) {
+	$szuter_posts = get_posts(
+		array(
+			'name'        => $szuter_example,
+			'post_type'   => array( 'post', 'page' ),
+			'post_status' => 'any',
+		)
+	);
+	array_map( 'wp_delete_post', array_column( $szuter_posts, 'ID' ), array_fill( 0, count( $szuter_posts ), true ) );
+}
+
+wp_update_term(
+	(int) get_option( 'default_product_cat' ),
+	'product_cat',
+	array(
+		'name' => 'Bez kategorii',
+		'slug' => 'bez-kategorii',
+	)
+);
 
 szuter_set_up_pages();
 szuter_set_up_delivery();
