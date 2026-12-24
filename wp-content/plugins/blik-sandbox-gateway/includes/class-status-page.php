@@ -15,6 +15,8 @@ use WC_Order;
 final class Status_Page {
 
 	private const ACTION = 'blik_sandbox_status';
+	// The page asks every three seconds; asking faster does not reach Stripe.
+	private const ASK_STRIPE_EVERY = 2;
 
 	/**
 	 * Works with one checker of payments.
@@ -61,7 +63,14 @@ final class Status_Page {
 			wp_send_json_error( null, 404 );
 		}
 
-		$state = $this->confirmation->check( $order );
+		$recently_asked = 'blik_sandbox_asked_' . $order->get_id();
+
+		if ( get_transient( $recently_asked ) ) {
+			$state = $this->state_in_order( $order );
+		} else {
+			set_transient( $recently_asked, 1, self::ASK_STRIPE_EVERY );
+			$state = $this->confirmation->check( $order );
+		}
 
 		wp_send_json_success(
 			array(

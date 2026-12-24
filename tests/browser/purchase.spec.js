@@ -87,3 +87,18 @@ test( 'an order to a locker nobody chose stays in the form', async ( {
 	).toBeVisible();
 	await expect( page ).toHaveURL( /kasa/ );
 } );
+
+test( 'nobody reads an order without its key', async ( { request } ) => {
+	const orderId = wp(
+		'eval',
+		'echo wc_get_orders( [ "limit" => 1, "payment_method" => "blik_sandbox" ] )[0]->get_id();'
+	).trim();
+
+	const mail = await request.get( `/?demo-mail=${ orderId }&key=wrong` );
+	const state = await request.get(
+		`/?wc-ajax=blik_sandbox_status&order=${ orderId }&key=wrong`
+	);
+
+	expect( mail.status() ).toBe( 404 );
+	expect( state.status() ).toBe( 404 );
+} );

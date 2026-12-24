@@ -41,6 +41,15 @@ final class Stripe_Client {
 	}
 
 	/**
+	 * Amount in the smallest unit, which is how Stripe counts.
+	 *
+	 * @param string|float $total Amount in zlotys.
+	 */
+	public static function in_grosze( string|float $total ): int {
+		return (int) round( (float) $total * 100 );
+	}
+
+	/**
 	 * Client using the key from wp-config.php.
 	 */
 	public static function from_config(): self {
@@ -61,7 +70,7 @@ final class Stripe_Client {
 	 * @param string $blik_code Six digits.
 	 * @param int    $order_id  Order number.
 	 * @param string $once_key  The same key sent twice starts one payment.
-	 * @return array{id: string, status: string}
+	 * @return array{id: string, status: string, amount: int, metadata: array<string, string>}
 	 */
 	public function start_payment( int $amount, string $blik_code, int $order_id, string $once_key ): array {
 		return $this->call(
@@ -89,7 +98,7 @@ final class Stripe_Client {
 	 * Reads a payment.
 	 *
 	 * @param string $payment_id Identifier of the payment.
-	 * @return array{id: string, status: string}
+	 * @return array{id: string, status: string, amount: int, metadata: array<string, string>}
 	 */
 	public function read_payment( string $payment_id ): array {
 		return $this->call( self::ADDRESS . '/' . rawurlencode( $payment_id ), array( 'method' => 'GET' ) );
@@ -100,7 +109,7 @@ final class Stripe_Client {
 	 *
 	 * @param string               $address Full address.
 	 * @param array<string, mixed> $request Request arguments of the WordPress HTTP API.
-	 * @return array{id: string, status: string}
+	 * @return array{id: string, status: string, amount: int, metadata: array<string, string>}
 	 * @throws Stripe_Error When Stripe does not answer with a payment.
 	 */
 	private function call( string $address, array $request ): array {
@@ -118,7 +127,7 @@ final class Stripe_Client {
 
 		$payment = json_decode( wp_remote_retrieve_body( $reply ), true );
 
-		if ( 200 !== wp_remote_retrieve_response_code( $reply ) || ! isset( $payment['id'], $payment['status'] ) ) {
+		if ( 200 !== wp_remote_retrieve_response_code( $reply ) || ! isset( $payment['id'], $payment['status'], $payment['amount'] ) ) {
 			throw new Stripe_Error( esc_html( $payment['error']['message'] ?? 'Unexpected answer from Stripe.' ) );
 		}
 

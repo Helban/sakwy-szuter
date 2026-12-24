@@ -7,7 +7,6 @@
 
 namespace BlikSandbox;
 
-use WC_Order;
 use WC_Payment_Gateway;
 
 /**
@@ -103,10 +102,10 @@ final class Gateway extends WC_Payment_Gateway {
 
 		try {
 			$payment = Stripe_Client::from_config()->start_payment(
-				self::in_grosze( $order ),
+				Stripe_Client::in_grosze( $order->get_total() ),
 				self::posted_code(),
 				$order->get_id(),
-				$order->get_order_key() . '-' . $attempt
+				wp_hash( $order->get_order_key() . $attempt )
 			);
 		} catch ( Stripe_Error $error ) {
 			wc_get_logger()->error( $error->getMessage(), array( 'source' => 'blik-sandbox-gateway' ) );
@@ -125,15 +124,6 @@ final class Gateway extends WC_Payment_Gateway {
 			'result'   => 'success',
 			'redirect' => $this->get_return_url( $order ),
 		);
-	}
-
-	/**
-	 * Order total in the smallest unit, which is how Stripe counts.
-	 *
-	 * @param WC_Order $order Order.
-	 */
-	private static function in_grosze( WC_Order $order ): int {
-		return (int) round( (float) $order->get_total() * 100 );
 	}
 
 	/**

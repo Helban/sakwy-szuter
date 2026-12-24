@@ -30,11 +30,11 @@ final class Locker_Shipping extends Gross_Price_Shipping {
 	/**
 	 * Whether the customer sends the parcel to a locker.
 	 *
-	 * @param array<int, string>|null $rate_ids Chosen rates, "parcel_locker:3". Null when nothing is chosen yet.
+	 * @param mixed $rate_ids Chosen rates, "parcel_locker:3". WooCommerce puts null or an empty string here when there are none.
 	 */
-	public static function is_among( ?array $rate_ids ): bool {
-		foreach ( $rate_ids ?? array() as $rate_id ) {
-			if ( self::ID === strtok( (string) $rate_id, ':' ) ) {
+	public static function is_among( mixed $rate_ids ): bool {
+		foreach ( is_array( $rate_ids ) ? $rate_ids : array() as $rate_id ) {
+			if ( is_string( $rate_id ) && self::ID === strtok( $rate_id, ':' ) ) {
 				return true;
 			}
 		}

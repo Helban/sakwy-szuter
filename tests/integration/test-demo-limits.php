@@ -68,6 +68,73 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 		$this->assertTrue( $this->send_forms( 1 ) );
 	}
 
+	public function test_paying_again_uses_up_the_limit_too(): void {
+		$this->send_forms( Order_Limit::MOST_PER_CONNECTION );
+
+		do_action( 'woocommerce_before_pay_action', $this->create_order() );
+
+		$this->assertSame( 1, wc_notice_count( 'error' ) );
+	}
+
+	public function test_wrong_blik_code_does_not_use_up_the_limit(): void {
+		wc_add_notice( 'Kod BLIK ma sześć cyfr.', 'error' );
+		$this->send_forms( Order_Limit::MOST_PER_CONNECTION + 1 );
+		wc_clear_notices();
+
+		$this->assertTrue( $this->send_forms( 1 ) );
+	}
+
+	/**
+	 * Checks the number of pieces in the cart.
+	 *
+	 * @dataProvider quantities
+	 *
+	 * @param int $pieces   Pieces of one product.
+	 * @param int $mistakes Expected number of messages.
+	 */
+	public function test_nobody_can_empty_the_shelf( int $pieces, int $mistakes ): void {
+		$product = current( $this->create_order()->get_items() )->get_product();
+		WC()->cart->add_to_cart( $product->get_id(), $pieces );
+		wc_clear_notices();
+
+		do_action( 'woocommerce_check_cart_items' );
+
+		$this->assertSame( $mistakes, wc_notice_count( 'error' ) );
+	}
+
+	/**
+	 * Numbers around the limit.
+	 *
+	 * @return array<string, array{int, int}>
+	 */
+	public static function quantities(): array {
+		return array(
+			'most allowed' => array( Order_Limit::MOST_PIECES, 0 ),
+			'one too many' => array( Order_Limit::MOST_PIECES + 1, 1 ),
+		);
+	}
+
+	public function test_comments_are_closed_also_where_the_page_allows_them(): void {
+		$post_id = self::factory()->post->create( array( 'comment_status' => 'open' ) );
+
+		$this->assertFalse( comments_open( $post_id ) );
+	}
+
+	public function test_abandoned_form_disappears_after_a_day(): void {
+		global $wpdb;
+
+		$row = array(
+			'session_key'   => 'guest',
+			'session_value' => 'a:0:{}',
+		);
+		$wpdb->insert( "{$wpdb->prefix}woocommerce_sessions", $row + array( 'session_expiry' => time() - 60 ) );
+
+		do_action( Data_Retention::HOOK );
+
+		$this->assertSame( '0', $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}woocommerce_sessions WHERE session_key = 'guest'" ) );
+		$this->assertSame( Data_Retention::KEEP_FOR, apply_filters( 'wc_session_expiration', 0 ) );
+	}
+
 	/**
 	 * Checks an address of the API.
 	 *
@@ -164,11 +231,12 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 		$this->assertSame( '0', $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_type = 'order_note'" ) );
 	}
 
-	public function test_deleted_order_gives_the_products_back(): void {
-		$order   = $this->create_order_from_the_past( Data_Retention::KEEP_FOR + 60 );
+	public function test_products_return_once_after_an_hour(): void {
+		$order   = $this->create_order_from_the_past( Data_Retention::BACK_ON_SHELF_AFTER + 60 );
 		$product = current( $order->get_items() )->get_product();
 		$this->assertSame( 8, wc_get_product( $product->get_id() )->get_stock_quantity() );
 
+		do_action( Data_Retention::HOOK );
 		do_action( Data_Retention::HOOK );
 
 		$this->assertSame( 10, wc_get_product( $product->get_id() )->get_stock_quantity() );

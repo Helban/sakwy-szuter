@@ -16,6 +16,8 @@ abstract class Shop_Test_Case extends WP_UnitTestCase {
 		update_option( 'woocommerce_currency', 'PLN' );
 		$_POST                  = array();
 		$_SERVER['REMOTE_ADDR'] = '203.0.113.5';
+		wc_load_cart();
+		WC()->cart->empty_cart();
 		wc_clear_notices();
 	}
 
@@ -46,12 +48,26 @@ abstract class Shop_Test_Case extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Puts a product in the cart and the chosen delivery in the session, as WooCommerce does.
+	 *
+	 * @param mixed $rates Chosen delivery.
+	 */
+	protected function remember_delivery( mixed $rates ): void {
+		if ( WC()->cart->is_empty() ) {
+			WC()->cart->add_to_cart( current( $this->create_order()->get_items() )->get_product_id() );
+		}
+
+		WC()->session->set( 'chosen_shipping_methods', $rates );
+	}
+
+	/**
 	 * Runs the checks WooCommerce runs on a sent order form.
 	 *
 	 * @param array<string, mixed> $order_form Values sent by the browser.
 	 * @param WP_Error             $errors     Mistakes found so far.
 	 */
 	protected function validate( array $order_form, WP_Error $errors = new WP_Error() ): WP_Error {
+		$this->remember_delivery( $order_form['shipping_method'] ?? '' );
 		do_action( 'woocommerce_after_checkout_validation', $order_form, $errors );
 
 		return $errors;

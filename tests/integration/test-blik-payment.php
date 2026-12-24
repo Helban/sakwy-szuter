@@ -23,23 +23,33 @@ final class Test_Blik_Payment extends Shop_Test_Case {
 	private array $requests = array();
 
 	/**
+	 * Order the prepared answers are about.
+	 *
+	 * @var int
+	 */
+	private int $order_id = 0;
+
+	/**
 	 * Makes Stripe answer with one status.
 	 *
 	 * @param string $status      Status of the payment.
 	 * @param int    $http_status Status of the answer.
+	 * @param array  $details     Other parts of the payment.
 	 */
-	private function stripe_answers( string $status, int $http_status = 200 ): void {
+	private function stripe_answers( string $status, int $http_status = 200, array $details = array() ): void {
 		add_filter(
 			'pre_http_request',
-			function ( $reply, array $request ) use ( $status, $http_status ): array {
+			function ( $reply, array $request ) use ( $status, $http_status, $details ): array {
 				$this->requests[] = $request;
 
 				return array(
 					'response' => array( 'code' => $http_status ),
 					'body'     => wp_json_encode(
-						array(
-							'id'     => 'pi_1',
-							'status' => $status,
+						$details + array(
+							'id'       => 'pi_1',
+							'status'   => $status,
+							'amount'   => 20000,
+							'metadata' => array( 'order_id' => $this->order_id ),
 						)
 					),
 				);
@@ -56,8 +66,58 @@ final class Test_Blik_Payment extends Shop_Test_Case {
 		$order = $this->create_order( array( 'payment_method' => Gateway::ID ) );
 		$order->update_meta_data( Gateway::PAYMENT_META, 'pi_1' );
 		$order->save();
+		$this->order_id = $order->get_id();
 
 		return $order;
+	}
+
+	/**
+	 * Checks a payment that does not match the order.
+	 *
+	 * @dataProvider foreign_payments
+	 *
+	 * @param array<string, mixed> $details What differs.
+	 */
+	public function test_payment_for_something_else_does_not_finish_the_order( array $details ): void {
+		$order = $this->create_waiting_order();
+		$this->stripe_answers( 'succeeded', 200, $details );
+
+		$this->assertSame( Confirmation::FAILED, ( new Confirmation() )->check( $order ) );
+	}
+
+	/**
+	 * Payments of somebody else.
+	 *
+	 * @return array<string, array{array<string, mixed>}>
+	 */
+	public static function foreign_payments(): array {
+		return array(
+			'smaller amount' => array( array( 'amount' => 100 ) ),
+			'other order'    => array( array( 'metadata' => array( 'order_id' => 1 ) ) ),
+		);
+	}
+
+	public function test_silence_of_stripe_never_fails_a_payment(): void {
+		$order = $this->create_waiting_order();
+		$order->set_date_modified( time() - HOUR_IN_SECONDS );
+		$order->save();
+		$this->stripe_answers( '', 500 );
+
+		$this->assertSame( Confirmation::WAITING, ( new Confirmation() )->check( $order ) );
+	}
+
+	public function test_paying_again_starts_a_new_payment(): void {
+		$_POST['blik_code'] = '123456';
+		$order              = $this->create_order();
+		$this->stripe_answers( 'requires_action' );
+
+		( new Gateway() )->process_payment( $order->get_id() );
+		wc_get_order( $order->get_id() )->update_status( 'failed' );
+		( new Gateway() )->process_payment( $order->get_id() );
+
+		$once_keys = array_column( array_column( $this->requests, 'headers' ), 'Idempotency-Key' );
+		$this->assertCount( 2, array_unique( $once_keys ) );
+		$this->assertSame( 'pending', wc_get_order( $order->get_id() )->get_status() );
 	}
 
 	public function test_live_key_is_refused(): void {
@@ -90,10 +150,21 @@ final class Test_Blik_Payment extends Shop_Test_Case {
 	public function test_stripe_learns_nothing_about_the_customer(): void {
 		$_POST['blik_code'] = '123456';
 		$this->stripe_answers( 'requires_action' );
+		$customer = array(
+			'billing_first_name' => 'Janisława',
+			'billing_last_name'  => 'Testowa',
+			'billing_phone'      => '500600700',
+			'billing_address_1'  => 'Zmyślona',
+			'billing_email'      => 'janislawa@example.com',
+		);
+		$order    = $this->create_order( $customer );
 
-		( new Gateway() )->process_payment( $this->create_order()->get_id() );
+		( new Gateway() )->process_payment( $order->get_id() );
 
-		$this->assertStringNotContainsString( 'jan@example.com', wp_json_encode( $this->requests ) );
+		$sent = wp_json_encode( $this->requests, JSON_UNESCAPED_UNICODE );
+		foreach ( array( ...array_values( $customer ), $order->get_order_key() ) as $secret ) {
+			$this->assertStringNotContainsString( $secret, $sent );
+		}
 	}
 
 	public function test_customer_goes_to_the_thank_you_page_before_the_bank_answers(): void {

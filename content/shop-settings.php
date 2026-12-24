@@ -178,6 +178,9 @@ function sklep_set_up_vat(): void {
 
 array_map( 'update_option', array_keys( SHOP_OPTIONS ), SHOP_OPTIONS );
 
+// WordPress installs an example post and page.
+array_map( 'wp_delete_post', array( 1, 2 ), array( true, true ) );
+
 sklep_set_up_pages();
 sklep_set_up_delivery();
 sklep_set_up_payments();

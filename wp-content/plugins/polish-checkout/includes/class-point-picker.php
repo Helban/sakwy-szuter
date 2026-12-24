@@ -85,11 +85,18 @@ final class Point_Picker {
 	/**
 	 * Refuses an order to a locker that was not chosen or does not exist.
 	 *
+	 * WooCommerce quietly replaces a delivery it does not know with the one chosen before. The
+	 * rest of the plugin reads the sent form, so the two have to agree first.
+	 *
 	 * @param array<string, mixed> $order_form Values sent by the browser.
 	 * @param \WP_Error            $errors     Mistakes shown above the form.
 	 */
 	private function check( array $order_form, \WP_Error $errors ): void {
-		if ( Locker_Shipping::is_among( $order_form['shipping_method'] ?? null ) && ! $this->points->has( self::posted_code() ) ) {
+		$sent_delivery = $order_form['shipping_method'] ?? '';
+
+		if ( WC()->cart->needs_shipping() && WC()->session->get( 'chosen_shipping_methods' ) !== $sent_delivery ) {
+			$errors->add( 'delivery_not_available', __( 'Wybierz sposób dostawy jeszcze raz.', 'polish-checkout' ) );
+		} elseif ( Locker_Shipping::is_among( $sent_delivery ) && ! $this->points->has( self::posted_code() ) ) {
 			$errors->add( 'parcel_locker_required', __( 'Wybierz paczkomat z listy.', 'polish-checkout' ), array( 'id' => 'locker-picker' ) );
 		}
 	}

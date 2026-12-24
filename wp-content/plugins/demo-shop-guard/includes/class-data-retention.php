@@ -8,15 +8,19 @@
 namespace DemoShop;
 
 use WC_Order;
+use WC_Session_Handler;
 
 /**
- * Orders live for a day. The connection address and the browser are never written down.
+ * Orders live for a day, an abandoned form a day from the last visit. The connection address and
+ * the browser are never written down.
  */
 final class Data_Retention {
 
-	public const HOOK       = 'demo_shop_delete_old_data';
-	public const KEEP_FOR   = DAY_IN_SECONDS;
-	private const PER_ROUND = 100;
+	public const HOOK     = 'demo_shop_delete_old_data';
+	public const KEEP_FOR = DAY_IN_SECONDS;
+	// One visitor ordering everything must not close the shop for the others until tomorrow.
+	public const BACK_ON_SHELF_AFTER = HOUR_IN_SECONDS;
+	private const PER_ROUND          = 100;
 
 	/**
 	 * Hooks into saving orders and the hourly schedule.
@@ -56,24 +60,36 @@ final class Data_Retention {
 	}
 
 	/**
-	 * Deletes orders older than a day and puts the products back on the shelf.
+	 * Puts the products back on the shelf, then deletes what is old enough.
 	 */
 	private function delete_old_data(): void {
-		$orders = wc_get_orders(
-			array(
-				'type'         => 'shop_order',
-				'status'       => array_merge( array_keys( wc_get_order_statuses() ), array( 'trash', 'auto-draft', 'checkout-draft' ) ),
-				'date_created' => '<' . ( time() - self::KEEP_FOR ),
-				'limit'        => self::PER_ROUND,
-			)
-		);
+		array_map( 'wc_maybe_increase_stock_levels', self::orders_older_than( self::BACK_ON_SHELF_AFTER, -1 ) );
 
-		foreach ( $orders as $order ) {
-			wc_maybe_increase_stock_levels( $order );
+		foreach ( self::orders_older_than( self::KEEP_FOR, self::PER_ROUND ) as $order ) {
 			$order->delete( true );
 		}
 
 		$this->delete_customer_names();
+		// WooCommerce does this twice a day, which would keep a typed address half a day longer.
+		( new WC_Session_Handler() )->cleanup_sessions();
+	}
+
+	/**
+	 * Orders in any state, also those WooCommerce hides.
+	 *
+	 * @param int $age   Seconds since the order.
+	 * @param int $limit Most orders to return, -1 for all.
+	 * @return array<int, WC_Order>
+	 */
+	private static function orders_older_than( int $age, int $limit ): array {
+		return wc_get_orders(
+			array(
+				'type'         => 'shop_order',
+				'status'       => array_merge( array_keys( wc_get_order_statuses() ), array( 'trash', 'auto-draft', 'checkout-draft' ) ),
+				'date_created' => '<' . ( time() - $age ),
+				'limit'        => $limit,
+			)
+		);
 	}
 
 	/**

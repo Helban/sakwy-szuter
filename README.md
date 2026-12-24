@@ -43,10 +43,11 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 - The customer lands on the thank-you page before the bank answers. The page asks for the state every three seconds;
   a scheduled check covers a customer who closed it. The sandbox confirms a payment after about 20 seconds.
 - No mail leaves the site. The confirmation is kept with the order and shown on the thank-you page.
-- One connection can place 6 orders in a clock hour, everybody together 60. The Store API checkout is closed, because it
+- One connection can place 6 orders in a clock hour, everybody together 60, up to 5 pieces
+  of a product. The Store API checkout is closed, because it
   would go around the limit.
-- Orders are deleted a day after they were placed, together with the customer's row in the WooCommerce reports, and the
-  products go back on the shelf. The IP address and the browser are never saved.
+- Products go back on the shelf after an hour, orders are deleted after a day together with the customer's row in the
+  WooCommerce reports, an abandoned form a day after the last visit. Comments are closed. The IP address and the browser are never saved.
 - The parcel lockers are made up. The InPost map needs a token from an account with company and invoice details.
 - Delivery prices are typed with VAT. WooCommerce's own flat rate wants a price without it.
 - With a parcel locker the street, postcode and town are neither required nor kept.

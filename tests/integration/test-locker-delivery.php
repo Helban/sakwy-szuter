@@ -31,6 +31,73 @@ final class Test_Locker_Delivery extends Shop_Test_Case {
 		$this->assertFalse( $this->validate( self::TO_LOCKER )->has_errors() );
 	}
 
+	public function test_delivery_woocommerce_would_replace_is_refused(): void {
+		// Without a delivery to choose from, the cart says it needs none.
+		$zone = new WC_Shipping_Zone();
+		$zone->save();
+		$zone->add_shipping_method( 'parcel_locker' );
+		$this->remember_delivery( self::TO_LOCKER['shipping_method'] );
+		$errors = new WP_Error();
+
+		do_action( 'woocommerce_after_checkout_validation', array( 'shipping_method' => array( 'x' ) ), $errors );
+
+		$this->assertContains( 'delivery_not_available', $errors->get_error_codes() );
+	}
+
+	public function test_form_without_a_delivery_does_not_crash(): void {
+		$order_form = array( 'shipping_method' => '' );
+
+		$this->assertSame( $order_form, apply_filters( 'woocommerce_checkout_posted_data', $order_form ) );
+	}
+
+	/**
+	 * Checks from which amount the delivery is free. The cart holds 100 zł without VAT, 123 with it.
+	 *
+	 * @dataProvider thresholds
+	 *
+	 * @param string $free_from Amount set by the owner.
+	 * @param bool   $is_free   Whether the customer pays nothing.
+	 */
+	public function test_delivery_is_free_from_an_amount_with_vat( string $free_from, bool $is_free ): void {
+		update_option(
+			'woocommerce_home_courier_7_settings',
+			array(
+				'cost'      => '13.99',
+				'free_from' => $free_from,
+			)
+		);
+
+		$rate = current(
+			( new PolishCheckout\Courier_Shipping( 7 ) )->get_rates_for_package(
+				array(
+					'contents_cost' => 100,
+					'contents'      => array(
+						array(
+							'data'     => new WC_Product_Simple(),
+							'quantity' => 1,
+							'line_tax' => 23,
+						),
+					),
+				)
+			)
+		);
+
+		$this->assertSame( $is_free, 0.0 === (float) $rate->get_cost() );
+	}
+
+	/**
+	 * Thresholds around the value of the cart.
+	 *
+	 * @return array<string, array{string, bool}>
+	 */
+	public static function thresholds(): array {
+		return array(
+			'reached with VAT only' => array( '123', true ),
+			'one grosz short'       => array( '123.01', false ),
+			'not set'               => array( '', false ),
+		);
+	}
+
 	public function test_courier_needs_no_locker(): void {
 		$this->assertFalse( $this->validate( self::BY_COURIER )->has_errors() );
 	}
@@ -122,9 +189,15 @@ final class Test_Locker_Delivery extends Shop_Test_Case {
 	}
 
 	public function test_address_typed_before_choosing_a_locker_is_dropped(): void {
-		$order_form = apply_filters( 'woocommerce_checkout_posted_data', self::TO_LOCKER + array( 'billing_address_1' => 'ul. Prawdziwa 1' ) );
+		$address = array(
+			'billing_address_1' => 'ul. Prawdziwa 1',
+			'billing_postcode'  => '90-001',
+			'billing_city'      => 'Łódź',
+		);
 
-		$this->assertSame( '', $order_form['billing_address_1'] );
+		$order_form = apply_filters( 'woocommerce_checkout_posted_data', self::TO_LOCKER + $address );
+
+		$this->assertSame( array( '', '', '' ), array_values( array_intersect_key( $order_form, $address ) ) );
 	}
 
 	/**

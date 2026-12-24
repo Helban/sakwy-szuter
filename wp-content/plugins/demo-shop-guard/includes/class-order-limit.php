@@ -18,6 +18,7 @@ final class Order_Limit {
 	public const MOST_PER_CONNECTION = 6;
 	// Robots use many connections at once.
 	public const MOST_FROM_EVERYBODY = 60;
+	public const MOST_PIECES         = 5;
 
 	private const LOCK         = 'demo_shop_order_limit';
 	private const LOCK_SECONDS = 5;
@@ -29,6 +30,7 @@ final class Order_Limit {
 		// Last, so that a form with mistakes does not use up the limit.
 		add_action( 'woocommerce_after_checkout_validation', $this->check_order_form( ... ), PHP_INT_MAX, 2 );
 		add_action( 'woocommerce_before_pay_action', $this->check_repeated_payment( ... ) );
+		add_action( 'woocommerce_check_cart_items', $this->check_quantities( ... ) );
 		add_filter( 'rest_pre_dispatch', $this->close_api_checkout( ... ), 10, 3 );
 	}
 
@@ -50,6 +52,19 @@ final class Order_Limit {
 	private function check_repeated_payment(): void {
 		if ( ! $this->admit() ) {
 			wc_add_notice( self::refusal(), 'error' );
+		}
+	}
+
+	/**
+	 * Refuses a cart that would empty the shelf.
+	 */
+	private function check_quantities(): void {
+		foreach ( WC()->cart->get_cart() as $cart_item ) {
+			if ( $cart_item['quantity'] > self::MOST_PIECES ) {
+				/* translators: 1: most pieces allowed, 2: product name. */
+				$refusal = __( 'W sklepie pokazowym można zamówić najwyżej %1$d szt. jednego produktu. Zmniejsz liczbę: %2$s.', 'demo-shop-guard' );
+				wc_add_notice( sprintf( $refusal, self::MOST_PIECES, $cart_item['data']->get_name() ), 'error' );
+			}
 		}
 	}
 

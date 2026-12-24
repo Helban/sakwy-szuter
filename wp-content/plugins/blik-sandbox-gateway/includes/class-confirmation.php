@@ -101,7 +101,12 @@ final class Confirmation {
 		} catch ( Stripe_Error $error ) {
 			wc_get_logger()->error( $error->getMessage(), array( 'source' => 'blik-sandbox-gateway' ) );
 
-			return $this->wait_or_give_up( $order );
+			// The payment may well have gone through: only an answer can settle the order.
+			return self::WAITING;
+		}
+
+		if ( ! self::belongs_to( $payment, $order ) ) {
+			return $this->fail( $order );
 		}
 
 		if ( 'succeeded' === $payment['status'] ) {
@@ -113,6 +118,17 @@ final class Confirmation {
 		return in_array( $payment['status'], array( 'requires_action', 'processing' ), true )
 			? $this->wait_or_give_up( $order )
 			: $this->fail( $order );
+	}
+
+	/**
+	 * Whether the payment is for this order and for all of it.
+	 *
+	 * @param array{amount: int, metadata?: array<string, string>} $payment Payment from Stripe.
+	 * @param WC_Order                                             $order   Order.
+	 */
+	private static function belongs_to( array $payment, WC_Order $order ): bool {
+		return Stripe_Client::in_grosze( $order->get_total() ) === (int) $payment['amount']
+			&& (string) $order->get_id() === (string) ( $payment['metadata']['order_id'] ?? '' );
 	}
 
 	/**
