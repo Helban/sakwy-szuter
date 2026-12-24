@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": "https://downloads.wordpress.org/release/wordpress-7.2.zip",
+	"phpVersion": "8.3",
+	"testsEnvironment": false,
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip",
+		"./wp-content/plugins/polish-checkout",
+		"./wp-content/plugins/blik-sandbox-gateway",
+		"./wp-content/plugins/demo-shop-guard"
+	],
+	"themes": [],
+	"port": 8870,
+	"mappings": {
+		"wp-content/site-content": "./content"
+	}
+}

@@ -1,0 +1,22 @@
+[
+	{ "code": "DEMO-BIA01", "city": "Białystok", "street": "ul. Zmyślona 4", "hint": "przy wejściu do marketu", "postcode": "15-001" },
+	{ "code": "DEMO-BIA02", "city": "Białystok", "street": "ul. Przykładowa 18", "hint": "na parkingu za pocztą", "postcode": "15-002" },
+	{ "code": "DEMO-GDA01", "city": "Gdańsk", "street": "ul. Pokazowa 7", "hint": "obok przystanku tramwajowego", "postcode": "80-001" },
+	{ "code": "DEMO-GDA02", "city": "Gdańsk", "street": "ul. Zmyślona 31", "hint": "przy stacji paliw", "postcode": "80-002" },
+	{ "code": "DEMO-KAT01", "city": "Katowice", "street": "ul. Próbna 12", "hint": "przy piekarni", "postcode": "40-001" },
+	{ "code": "DEMO-KAT02", "city": "Katowice", "street": "ul. Przykładowa 2", "hint": "na rogu, obok apteki", "postcode": "40-002" },
+	{ "code": "DEMO-KRA01", "city": "Kraków", "street": "ul. Pokazowa 55", "hint": "przy pętli autobusowej", "postcode": "30-001" },
+	{ "code": "DEMO-KRA02", "city": "Kraków", "street": "ul. Zmyślona 9", "hint": "za przychodnią", "postcode": "30-002" },
+	{ "code": "DEMO-LUB01", "city": "Lublin", "street": "ul. Próbna 3", "hint": "przy wejściu na targ", "postcode": "20-001" },
+	{ "code": "DEMO-LOD01", "city": "Łódź", "street": "ul. Przykładowa 120", "hint": "w bramie, na wprost wejścia", "postcode": "90-001" },
+	{ "code": "DEMO-LOD02", "city": "Łódź", "street": "ul. Pokazowa 14", "hint": "przy szkole", "postcode": "90-002" },
+	{ "code": "DEMO-POZ01", "city": "Poznań", "street": "ul. Zmyślona 77", "hint": "obok myjni", "postcode": "60-001" },
+	{ "code": "DEMO-POZ02", "city": "Poznań", "street": "ul. Próbna 41", "hint": "przy bibliotece", "postcode": "60-002" },
+	{ "code": "DEMO-RZE01", "city": "Rzeszów", "street": "ul. Przykładowa 6", "hint": "na parkingu przy basenie", "postcode": "35-001" },
+	{ "code": "DEMO-SZC01", "city": "Szczecin", "street": "ul. Pokazowa 22", "hint": "przy kiosku", "postcode": "70-001" },
+	{ "code": "DEMO-WAW01", "city": "Warszawa", "street": "ul. Zmyślona 15", "hint": "przy wyjściu z metra", "postcode": "00-001" },
+	{ "code": "DEMO-WAW02", "city": "Warszawa", "street": "ul. Przykładowa 88", "hint": "obok sklepu spożywczego", "postcode": "00-002" },
+	{ "code": "DEMO-WAW03", "city": "Warszawa", "street": "ul. Próbna 5", "hint": "na dziedzińcu biurowca", "postcode": "00-003" },
+	{ "code": "DEMO-WRO01", "city": "Wrocław", "street": "ul. Pokazowa 1", "hint": "przy dworcu autobusowym", "postcode": "50-001" },
+	{ "code": "DEMO-WRO02", "city": "Wrocław", "street": "ul. Zmyślona 60", "hint": "obok kwiaciarni", "postcode": "50-002" }
+]

@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+wp-content/plugins/*/build/
+artifacts/
+.wp-env.override.json
+.wp-env.test.override.json
+.phpunit.result.cache
+.env*
+*.log
+.DS_Store

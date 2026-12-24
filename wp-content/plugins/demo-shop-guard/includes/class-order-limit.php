@@ -1,0 +1,133 @@
+<?php
+/**
+ * Keeps strangers from flooding the demo shop with orders.
+ *
+ * @package DemoShop
+ */
+
+namespace DemoShop;
+
+use WP_Error;
+use WP_REST_Request;
+
+/**
+ * Counts orders from one connection and from everybody, by the clock hour.
+ */
+final class Order_Limit {
+
+	public const MOST_PER_CONNECTION = 6;
+	// Robots use many connections at once.
+	public const MOST_FROM_EVERYBODY = 60;
+
+	private const LOCK         = 'demo_shop_order_limit';
+	private const LOCK_SECONDS = 5;
+
+	/**
+	 * Hooks into every way of placing an order or paying for one.
+	 */
+	public function register(): void {
+		// Last, so that a form with mistakes does not use up the limit.
+		add_action( 'woocommerce_after_checkout_validation', $this->check_order_form( ... ), PHP_INT_MAX, 2 );
+		add_action( 'woocommerce_before_pay_action', $this->check_repeated_payment( ... ) );
+		add_filter( 'rest_pre_dispatch', $this->close_api_checkout( ... ), 10, 3 );
+	}
+
+	/**
+	 * Refuses an order over the limit.
+	 *
+	 * @param array<string, mixed> $order_form Values sent by the browser.
+	 * @param WP_Error             $errors     Mistakes shown above the form.
+	 */
+	private function check_order_form( array $order_form, WP_Error $errors ): void {
+		if ( ! $errors->has_errors() && 0 === wc_notice_count( 'error' ) && ! $this->admit() ) {
+			$errors->add( 'demo_shop_limit', self::refusal() );
+		}
+	}
+
+	/**
+	 * Paying again for the same order also reaches the payment company, so it counts too.
+	 */
+	private function check_repeated_payment(): void {
+		if ( ! $this->admit() ) {
+			wc_add_notice( self::refusal(), 'error' );
+		}
+	}
+
+	/**
+	 * Closes the second way to the checkout, which the shop's pages do not use and which knows
+	 * nothing about the limit.
+	 *
+	 * @param mixed           $reply   Answer prepared by somebody else, or null.
+	 * @param \WP_REST_Server $server  Server.
+	 * @param WP_REST_Request $request Request.
+	 * @return mixed
+	 */
+	private function close_api_checkout( mixed $reply, \WP_REST_Server $server, WP_REST_Request $request ): mixed {
+		$is_api_checkout = 1 === preg_match( '#^/wc/store(/v\d+)?/(checkout|batch)\b#i', $request->get_route() );
+
+		return $is_api_checkout
+			? new WP_Error( 'demo_shop_closed', __( 'Zamówienie w sklepie pokazowym można złożyć tylko przez stronę kasy.', 'demo-shop-guard' ), array( 'status' => 403 ) )
+			: $reply;
+	}
+
+	/**
+	 * Counts an order in, unless there were too many. One order at a time: otherwise forty sent
+	 * at once would all read the counter before any of them raised it.
+	 */
+	private function admit(): bool {
+		global $wpdb;
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- WordPress has no lock of its own.
+		if ( '1' !== $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', self::LOCK, self::LOCK_SECONDS ) ) ) {
+			return false;
+		}
+
+		try {
+			return $this->count_in();
+		} finally {
+			$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', self::LOCK ) );
+		}
+		// phpcs:enable
+	}
+
+	/**
+	 * Reads and raises both counters.
+	 */
+	private function count_in(): bool {
+		// A key for each clock hour: a counter renewed with every order would never run out.
+		$hour            = gmdate( 'YmdH' );
+		$connection_key  = 'demo_shop_from_' . wp_hash( self::connection() . $hour );
+		$everybody_key   = 'demo_shop_all_' . $hour;
+		$from_connection = (int) get_transient( $connection_key );
+		$from_everybody  = (int) get_transient( $everybody_key );
+
+		if ( $from_connection >= self::MOST_PER_CONNECTION || $from_everybody >= self::MOST_FROM_EVERYBODY ) {
+			return false;
+		}
+
+		set_transient( $connection_key, $from_connection + 1, HOUR_IN_SECONDS );
+		set_transient( $everybody_key, $from_everybody + 1, HOUR_IN_SECONDS );
+
+		return true;
+	}
+
+	/**
+	 * What one subscriber keeps: the whole IPv4 address, or the first half of an IPv6 one, whose
+	 * other half a device changes at will.
+	 */
+	private static function connection(): string {
+		// Only the address of the connection itself: headers such as X-Forwarded-For are typed by the sender.
+		$address = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
+
+		return filter_var( $address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 )
+			? bin2hex( substr( (string) inet_pton( $address ), 0, 8 ) )
+			: $address;
+	}
+
+	/**
+	 * Sentence for a visitor over the limit.
+	 */
+	private static function refusal(): string {
+		return __( 'To sklep pokazowy i przyjmuje tylko kilka zamówień na godzinę. Spróbuj ponownie za godzinę.', 'demo-shop-guard' );
+	}
+}

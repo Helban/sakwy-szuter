@@ -1,0 +1,21 @@
+{
+	"name": "sklep-woocommerce",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Demo WooCommerce shop: parcel locker delivery, sandbox BLIK payments, demo safeguards.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:test": "wp-env start --config=.wp-env.test.json",
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "wp-scripts lint-js wp-content tests --no-error-on-unmatched-pattern",
+		"lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input",
+		"test:browser": "playwright test --config=tests/browser/playwright.config.js"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.66.1",
+		"@wordpress/env": "12.4.1",
+		"@wordpress/scripts": "38.0.1"
+	}
+}

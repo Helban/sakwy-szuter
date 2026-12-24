@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<ruleset name="Sklep WooCommerce">
+	<description>WordPress Coding Standards for the theme and the plugin, PHP 8.1 as the floor.</description>
+
+	<file>./wp-content</file>
+	<file>./content</file>
+	<file>./tests</file>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="Squiz.PHP.CommentedOutCode"/>
+	<rule ref="Generic.Files.LineLength">
+		<properties>
+			<property name="lineLimit" value="190"/>
+			<property name="absoluteLineLimit" value="0"/>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="polish-checkout"/>
+				<element value="blik-sandbox-gateway"/>
+				<element value="demo-shop-guard"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="sklep_"/>
+				<element value="Shop_"/>
+				<element value="polish_checkout"/>
+				<element value="PolishCheckout"/>
+				<element value="blik_sandbox"/>
+				<element value="BlikSandbox"/>
+				<element value="demo_shop"/>
+				<element value="DemoShop"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- PHPUnit finds test files by the test- prefix and nothing else loads them. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Tests fire WooCommerce's own hooks and look straight into its tables. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Test method names state the behaviour under test; a docblock would only repeat them. -->
+	<rule ref="Squiz.Commenting.FunctionComment.Missing">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>
