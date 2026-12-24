@@ -5,6 +5,7 @@
  * @package SakwySzuter
  */
 
+use BlikSandbox\Gateway;
 use DemoShop\Data_Retention;
 use DemoShop\Mail_Trap;
 use DemoShop\Order_Limit;
@@ -68,12 +69,42 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 		$this->assertTrue( $this->send_forms( 1 ) );
 	}
 
-	public function test_paying_again_uses_up_the_limit_too(): void {
-		$this->send_forms( Order_Limit::MOST_PER_CONNECTION );
+	/**
+	 * Sends the form for paying again until the limit would be over, then once more.
+	 *
+	 * @dataProvider repeated_payments
+	 *
+	 * @param array<string, string> $form     Values sent by the browser.
+	 * @param int                   $refusals Expected refusals.
+	 */
+	public function test_only_correct_repeated_payments_use_up_the_limit( array $form, int $refusals ): void {
+		add_filter( 'woocommerce_available_payment_gateways', static fn (): array => array( 'blik_sandbox' => new Gateway() ) );
+		$_POST = $form;
 
-		do_action( 'woocommerce_before_pay_action', $this->create_order() );
+		for ( $sent = 0; $sent <= Order_Limit::MOST_PER_CONNECTION; $sent++ ) {
+			do_action( 'woocommerce_before_pay_action', $this->create_order() );
+		}
 
-		$this->assertSame( 1, wc_notice_count( 'error' ) );
+		$this->assertSame( $refusals, wc_notice_count( 'error' ) );
+	}
+
+	/**
+	 * Forms for paying again.
+	 *
+	 * @return array<string, array{array<string, string>, int}>
+	 */
+	public static function repeated_payments(): array {
+		$code = array(
+			'payment_method' => 'blik_sandbox',
+			'blik_code'      => '123456',
+		);
+
+		return array(
+			'correct code'      => array( $code, 1 ),
+			'mistyped code'     => array( array( 'blik_code' => '12' ) + $code, 0 ),
+			'no consent'        => array( $code + array( 'terms-field' => '1' ), 0 ),
+			'no payment chosen' => array( array(), 0 ),
+		);
 	}
 
 	public function test_wrong_blik_code_does_not_use_up_the_limit(): void {

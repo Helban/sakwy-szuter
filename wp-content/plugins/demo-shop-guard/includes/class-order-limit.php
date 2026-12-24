@@ -50,9 +50,37 @@ final class Order_Limit {
 	 * Paying again for the same order also reaches the payment company, so it counts too.
 	 */
 	private function check_repeated_payment(): void {
+		if ( self::will_be_sent_back() ) {
+			return;
+		}
+
 		if ( ! $this->admit() ) {
 			wc_add_notice( self::refusal(), 'error' );
 		}
+	}
+
+	/**
+	 * Whether WooCommerce is about to refuse the form for paying again. It checks consent and the
+	 * payment fields only after its last hook, and a mistyped code should not use up the limit.
+	 */
+	private static function will_be_sent_back(): bool {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce checked the nonce before its hook.
+		$lacks_consent = ! empty( $_POST['terms-field'] ) && empty( $_POST['terms'] );
+		$method        = sanitize_text_field( wp_unslash( $_POST['payment_method'] ?? '' ) );
+		// phpcs:enable
+		$gateway = WC()->payment_gateways()->get_available_payment_gateways()[ $method ] ?? null;
+
+		if ( $lacks_consent || ! $gateway ) {
+			return true;
+		}
+
+		// The payment method speaks through notices. WooCommerce will ask it again, so these go away.
+		$notices = wc_get_notices();
+		$gateway->validate_fields();
+		$has_mistakes = wc_notice_count( 'error' ) > 0;
+		wc_set_notices( $notices );
+
+		return $has_mistakes;
 	}
 
 	/**
