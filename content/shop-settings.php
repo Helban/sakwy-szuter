@@ -12,6 +12,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once __DIR__ . '/media.php';
+
 const SHOP_OPTIONS = array(
 	'blogname'                                          => 'Sakwy Szuter',
 	'blogdescription'                                   => 'Torby rowerowe na kierownicę, w ramę, pod siodło i na bagażnik',
@@ -196,7 +199,7 @@ function szuter_set_up_vat(): void {
 array_map( 'update_option', array_keys( SHOP_OPTIONS ), SHOP_OPTIONS );
 
 // WordPress and WooCommerce install an example post and pages this shop has its own versions of.
-foreach ( array( 'hello-world', 'sample-page', 'privacy-policy', 'refund_returns', 'my-account' ) as $szuter_example ) {
+foreach ( array( 'hello-world', 'witaj-swiecie', 'sample-page', 'przykladowa-strona', 'privacy-policy', 'refund_returns', 'my-account' ) as $szuter_example ) {
 	$szuter_posts = get_posts(
 		array(
 			'name'        => $szuter_example,
@@ -215,6 +218,8 @@ wp_update_term(
 		'slug' => 'bez-kategorii',
 	)
 );
+
+update_option( 'site_icon', szuter_photo_id( 'site-icon', 'Sakwy Szuter', '.', 'png' ) );
 
 szuter_set_up_pages();
 szuter_set_up_delivery();

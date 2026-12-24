@@ -13,8 +13,9 @@ defined( 'ABSPATH' ) || exit;
  * @param string $name Name of the file without its extension.
  * @param string $alt  What the photo shows.
  * @param string $dir  Folder next to this file.
+ * @param string $type Extension of the file.
  */
-function szuter_photo_id( string $name, string $alt, string $dir = 'photos' ): int {
+function szuter_photo_id( string $name, string $alt, string $dir = 'photos', string $type = 'webp' ): int {
 	$known = get_posts(
 		array(
 			'post_type'   => 'attachment',
@@ -29,8 +30,8 @@ function szuter_photo_id( string $name, string $alt, string $dir = 'photos' ): i
 	}
 
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local file.
-	$photo  = file_get_contents( __DIR__ . "/$dir/$name.webp" );
-	$upload = wp_upload_bits( "$name.webp", null, $photo );
+	$photo  = file_get_contents( __DIR__ . "/$dir/$name.$type" );
+	$upload = wp_upload_bits( "$name.$type", null, $photo );
 
 	if ( $upload['error'] ) {
 		WP_CLI::error( "$name: {$upload['error']}" );
@@ -39,7 +40,7 @@ function szuter_photo_id( string $name, string $alt, string $dir = 'photos' ): i
 	$photo_id = wp_insert_attachment(
 		array(
 			'post_title'     => $name,
-			'post_mime_type' => 'image/webp',
+			'post_mime_type' => "image/$type",
 		),
 		$upload['file']
 	);
