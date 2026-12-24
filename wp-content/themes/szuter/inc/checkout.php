@@ -32,3 +32,10 @@ add_action(
 		}
 	}
 );
+
+// WooCommerce puts a hard space before the way of delivery. Here that goes to the next line, so the
+// space would only push the price out of its column.
+add_filter(
+	'woocommerce_order_shipping_to_display_shipped_via',
+	static fn ( string $method ): string => str_replace( '&nbsp;', '', $method )
+);

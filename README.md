@@ -22,6 +22,9 @@ BLIK shows up in the checkout once `wp-config.php` has the secret key of a Strip
 
     define( 'BLIK_SANDBOX_STRIPE_KEY', 'sk_test_...' );
 
+`npm run env:start` writes `wp-config.php` anew, so the key has to be put back after every start. After a change in
+`.wp-env.json` it also drops the uploaded photos and the translations: run the steps above again.
+
 Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 install`.
 
 ## Directories

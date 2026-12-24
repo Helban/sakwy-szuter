@@ -83,10 +83,8 @@
 	font-weight: 450;
 }
 
-/* A feature moves to the next line whole: its name stays with its value. */
 .woocommerce-order-details .wc-item-meta li {
-	display: inline-block;
-	margin-inline-end: 0.5rem;
+	display: block;
 }
 
 .woocommerce-order-details td:last-child {

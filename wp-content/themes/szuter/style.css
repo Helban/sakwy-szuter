@@ -73,11 +73,8 @@ p {
 	text-align: center;
 }
 
-/* Which colour and size was chosen, wherever a product is listed. */
+/* The chosen colour and size, wherever a product is listed: a line for each. */
 dl.variation {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 0.35rem;
 	margin: 0.15rem 0 0;
 	font-size: 0.9375rem;
 	font-weight: 450;
@@ -85,11 +82,13 @@ dl.variation {
 }
 
 dl.variation :is(dt, dd, p) {
+	display: inline;
 	margin: 0;
 }
 
-dl.variation dd:not(:last-child) {
-	margin-inline-end: 0.5rem;
+dl.variation dd::after {
+	content: "\a";
+	white-space: pre;
 }
 
 /* Shared pieces */
