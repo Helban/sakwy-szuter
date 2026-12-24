@@ -1,0 +1,90 @@
+.woocommerce-order > * {
+	margin-block: 0 1.25rem;
+}
+
+.woocommerce-thankyou-order-received {
+	font-size: clamp(2rem, 6vw, 3rem);
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.blik-status {
+	padding: 0.95rem 1.25rem;
+	border-radius: var(--radius);
+	background: var(--field);
+	font-weight: 600;
+}
+
+.blik-status[data-state="paid"] {
+	background: var(--ink);
+	color: #fff;
+}
+
+.blik-status[data-state="failed"] {
+	background: #fde6de;
+	color: #7c1f02;
+}
+
+.order_details:is(ul) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: 1rem 2rem;
+	padding: 0;
+	list-style: none;
+	color: var(--quiet);
+}
+
+.order_details strong {
+	display: block;
+	color: var(--ink);
+}
+
+.woocommerce-order-details table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.woocommerce-order-details :is(th, td) {
+	padding: 0.6rem 0;
+	border-block-end: 1px solid var(--line);
+	font-weight: 450;
+	text-align: start;
+	vertical-align: top;
+}
+
+.woocommerce-order-details thead {
+	display: none;
+}
+
+.woocommerce-order-details .wc-item-meta {
+	margin: 0.15rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9375rem;
+	color: var(--quiet);
+}
+
+.woocommerce-order-details .wc-item-meta :is(li, p, strong) {
+	display: inline;
+	margin: 0;
+	font-weight: 450;
+}
+
+.woocommerce-order-details .wc-item-meta li {
+	margin-inline-end: 0.5rem;
+}
+
+.woocommerce-order-details td:last-child {
+	padding-inline-start: 1rem;
+	text-align: end;
+}
+
+.woocommerce-order-details tfoot tr:last-child :is(th, td) {
+	border: 0;
+}
+
+.woocommerce-customer-details address {
+	font-style: normal;
+}

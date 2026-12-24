@@ -141,8 +141,8 @@
 
 /* Filters */
 
-/* Nothing to narrow down: a search without results, one place on a category page. */
-.search .bags-and-filters:not(:has(.wc-block-product-template, .wc-block-product-filter-removable-chips__items li)) > .wc-block-product-filters,
+/* Nothing to narrow down: no results, or a page of a single category. */
+.search-no-results .bags-and-filters:not(:has(.wc-block-product-filter-removable-chips__items li)) > .wc-block-product-filters,
 .tax-product_cat .wp-block-woocommerce-product-filter-taxonomy {
 	display: none;
 }

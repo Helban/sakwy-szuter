@@ -30,10 +30,10 @@ add_action(
 	static function (): void {
 		wp_enqueue_style( 'szuter', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 		wp_style_add_data( 'szuter', 'path', get_theme_file_path( 'style.css' ) );
-		szuter_enqueue_style( 'mini-cart' );
+		array_map( 'szuter_enqueue_style', array( 'header-footer', 'mini-cart' ) );
 
 		if ( is_front_page() ) {
-			szuter_enqueue_style( 'front' );
+			array_map( 'szuter_enqueue_style', array( 'front', 'packed-bike' ) );
 			wp_enqueue_script_module(
 				'szuter-packed-bike',
 				get_theme_file_uri( 'assets/js/packed-bike.js' ),
@@ -45,7 +45,7 @@ add_action(
 			szuter_enqueue_style( 'list' );
 		}
 		if ( is_product() ) {
-			szuter_enqueue_style( 'product' );
+			array_map( 'szuter_enqueue_style', array( 'product', 'gallery' ) );
 			wp_enqueue_script_module(
 				'szuter-colour-photo',
 				get_theme_file_uri( 'assets/js/colour-photo.js' ),
@@ -66,8 +66,11 @@ add_action(
 				)
 			);
 		}
+		if ( is_page() || is_404() ) {
+			szuter_enqueue_style( 'pages' );
+		}
 		if ( is_checkout() ) {
-			szuter_enqueue_style( 'checkout' );
+			array_map( 'szuter_enqueue_style', array( 'checkout-fields', 'checkout', 'order' ) );
 		}
 	}
 );

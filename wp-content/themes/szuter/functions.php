@@ -30,7 +30,7 @@ add_action(
 		add_theme_support( 'woocommerce' );
 		// The excerpt of a page is its description for search engines.
 		add_post_type_support( 'page', 'excerpt' );
-		add_editor_style( 'style.css' );
+		add_editor_style( array( 'style.css', 'assets/css/header-footer.css', 'assets/css/pages.css' ) );
 	}
 );
 

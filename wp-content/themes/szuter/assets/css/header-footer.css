@@ -1,0 +1,190 @@
+/* Header */
+
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 0 2.25rem;
+	min-height: 4.75rem;
+
+	/* The logo starts where the content does, also in a very wide window. */
+	padding-inline: max(var(--gutter), (100% - var(--wp--style--global--wide-size)) / 2);
+	background: #fff;
+}
+
+.site-header > * {
+	margin-block: 0;
+}
+
+.site-header .wp-block-site-title a {
+	font-size: 1.65rem;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	white-space: nowrap;
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-header > nav {
+	margin-inline-end: auto;
+	font-weight: 600;
+}
+
+.site-header .wp-block-navigation__container {
+	column-gap: 1.75rem;
+}
+
+.site-header .wp-block-navigation-item__content {
+	padding-block: 0.75rem;
+}
+
+.site-header .wp-block-navigation-item__content:hover,
+.site-header .current-menu-item > .wp-block-navigation-item__content {
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.45em;
+	text-decoration-color: var(--accent);
+}
+
+.bag-search .wp-block-search__inside-wrapper {
+	align-items: center;
+	border: 0;
+	padding: 0;
+}
+
+.bag-search .wp-block-search__button {
+	min-width: 3rem;
+	min-height: 3rem;
+	margin: 0;
+	padding: 0.6rem;
+	background: none;
+	color: var(--ink);
+}
+
+.bag-search .wp-block-search__button:hover {
+	background: var(--field);
+	color: var(--ink);
+}
+
+.bag-search .wp-block-search__input {
+	min-height: 2.9rem;
+	padding: 0.5rem 0.9rem;
+	border: 2px solid var(--line);
+	border-radius: var(--radius);
+	font: 500 1.0625rem/1.3 var(--wp--preset--font-family--text);
+}
+
+.site-header .back-to-cart {
+	margin-inline-start: auto;
+	font-weight: 600;
+}
+
+@media (max-width: 899.98px) {
+
+	/* An open search takes its own row; beside the logo it hides the cart. */
+	.site-header {
+		position: relative;
+	}
+
+	.site-header .bag-search:not(.wp-block-search__searchfield-hidden) {
+		position: absolute;
+		z-index: 5;
+		inset: 100% 0 auto;
+		padding: 0.6rem var(--gutter);
+		background: #fff;
+		box-shadow: 0 6px 12px rgb(29 43 34 / 0.15);
+	}
+
+	.bag-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.site-header {
+		gap: 0 0.75rem;
+		min-height: 3.75rem;
+	}
+
+	.site-header .wp-block-site-title {
+		margin-inline-end: auto;
+	}
+
+	.site-header .wp-block-site-title a {
+		font-size: 1.35rem;
+	}
+
+	/* The menu button stays at the edge, where the thumb expects it. */
+	.site-header > nav {
+		order: 1;
+		margin-inline-end: 0;
+	}
+}
+
+/* Five links beside the logo, the search and the cart need less air here. */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+
+	.site-header {
+		column-gap: 1.25rem;
+	}
+
+	.site-header > nav {
+		font-size: 1rem;
+	}
+
+	.site-header .wp-block-navigation__container {
+		flex-wrap: nowrap;
+		column-gap: 1.1rem;
+	}
+}
+
+/* WordPress folds the menu below 600px, but it does not fit a tablet either. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+
+	.site-header .wp-block-navigation__responsive-container-open {
+		display: flex !important;
+	}
+
+	.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none !important;
+	}
+}
+
+/* Footer */
+
+.site-footer {
+	padding: 3rem var(--gutter) 2rem;
+	background: var(--ink);
+	color: #fff;
+}
+
+.site-footer a {
+	color: inherit;
+}
+
+.site-footer .columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 2rem 3rem;
+	max-width: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+}
+
+.site-footer .columns > *,
+.site-footer p {
+	margin: 0;
+}
+
+.site-footer .wp-block-site-title {
+	font-size: 1.5rem;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+}
+
+.site-footer .wp-block-site-title a {
+	text-decoration: none;
+}
+
+.site-footer .links a {
+	display: inline-block;
+	padding-block: 0.35rem;
+}

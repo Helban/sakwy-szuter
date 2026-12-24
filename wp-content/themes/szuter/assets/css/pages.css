@@ -1,0 +1,33 @@
+/* Information pages */
+
+.plain-page .wp-block-post-content > h2 {
+	margin-block: 2.75rem 0.75rem;
+}
+
+.plain-page .wp-block-post-content > :is(p, ol) {
+	margin-block: 0 1rem;
+}
+
+.plain-page ol {
+	padding-inline-start: 1.4rem;
+}
+
+.plain-page li + li {
+	margin-block-start: 0.5rem;
+}
+
+.plain-page li::marker {
+	font-weight: 700;
+}
+
+.plain-page .wp-block-image {
+	margin-block: 1.5rem;
+}
+
+.plain-page .wp-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
