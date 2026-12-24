@@ -196,11 +196,14 @@ form.checkout:has(> .woocommerce-NoticeGroup) > .order-summary {
 
 .woocommerce-form__label-for-checkbox {
 	display: flex;
-	gap: 0.75rem;
 	align-items: flex-start;
 	font-weight: 450;
 	color: var(--ink);
 	cursor: pointer;
+}
+
+.checkout-page .woocommerce-form__label-for-checkbox input[type="checkbox"] {
+	margin-inline-end: 0.75rem;
 }
 
 #place_order {
@@ -222,17 +225,17 @@ form.checkout:has(> .woocommerce-NoticeGroup) > .order-summary {
 	--wp--style--global--content-size: 44rem;
 }
 
-#order_review .shop_table {
+.woocommerce-order-pay .shop_table {
 	width: 100%;
 	margin-block-end: 1.75rem;
 	border-collapse: collapse;
 }
 
-#order_review .shop_table thead {
+.woocommerce-order-pay .shop_table thead {
 	display: none;
 }
 
-#order_review .shop_table :is(th, td) {
+.woocommerce-order-pay .shop_table :is(th, td) {
 	padding: 0.6rem 0;
 	border-block-end: 1px solid var(--line);
 	font-weight: 450;
@@ -240,7 +243,7 @@ form.checkout:has(> .woocommerce-NoticeGroup) > .order-summary {
 	vertical-align: top;
 }
 
-#order_review .shop_table :is(td, th):last-child {
+.woocommerce-order-pay .shop_table :is(td, th):last-child {
 	padding-inline-start: 1rem;
 	text-align: end;
 }

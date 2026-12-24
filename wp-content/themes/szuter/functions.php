@@ -42,6 +42,19 @@ add_filter(
 	static fn ( $address ) => 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ? wc_get_cart_url() : $address
 );
 
+// WooCommerce's Polish sentence is masculine ("został dodany") and links to the cart from the cart.
+add_filter(
+	'wc_add_to_cart_message_html',
+	static function ( string $message, array $products ): string {
+		$names = array_map( static fn ( int $product_id ): string => esc_html( get_the_title( $product_id ) ), array_keys( $products ) );
+
+		/* translators: %s: product names. */
+		return sprintf( __( 'Dodano do koszyka: %s.', 'szuter' ), implode( ', ', $names ) );
+	},
+	10,
+	2
+);
+
 // A search with one hit jumps to the product. After a filter that leaves one bag, the list would
 // load that page into itself and end up empty.
 add_filter( 'woocommerce_redirect_single_search_result', '__return_false' );

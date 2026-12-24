@@ -166,6 +166,11 @@ dl.variation dd:not(:last-child) {
 	color: #7c1f02;
 }
 
+/* WooCommerce moves focus here only so that screen readers read it out. */
+.wc-block-components-notice-banner[tabindex="-1"]:focus {
+	outline: none;
+}
+
 .wc-block-components-notice-banner > svg {
 	display: none;
 }

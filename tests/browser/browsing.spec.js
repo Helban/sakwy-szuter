@@ -95,6 +95,9 @@ test( 'a bag from the bike goes to the cart in the chosen size', async ( {
 	await card.getByRole( 'button', { name: 'Do koszyka' } ).click();
 
 	await expect( page ).toHaveURL( /koszyk/ );
+	await expect(
+		page.getByText( 'Dodano do koszyka: Torba w ramę Miedza.' )
+	).toBeVisible();
 	const row = page.getByRole( 'row', { name: /Miedza/ } );
 	await expect( row ).toContainText( 'pomarańczowy' );
 	await expect( row ).toContainText( 'L' );
