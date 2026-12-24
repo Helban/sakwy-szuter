@@ -349,6 +349,31 @@ form.checkout .woocommerce-invalid .input-text {
 	color: var(--quiet);
 }
 
+/* The summary of the terms opens above the box after a tap on their name. */
+.woocommerce-terms-and-conditions {
+	max-height: 14rem;
+	overflow: auto;
+	margin-block-start: 1rem;
+	padding: 1rem;
+	border-radius: var(--radius);
+	background: #fff;
+	font-size: 0.9375rem;
+}
+
+.woocommerce-terms-and-conditions h2 {
+	margin-block: 1rem 0.25rem !important;
+	font-size: 1.0625rem !important;
+}
+
+.woocommerce-form__label-for-checkbox {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	font-weight: 450;
+	color: var(--ink);
+	cursor: pointer;
+}
+
 #place_order {
 	width: 100%;
 	margin-block-start: 1rem;

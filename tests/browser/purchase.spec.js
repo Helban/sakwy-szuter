@@ -92,6 +92,17 @@ test( 'an order to a locker nobody chose stays in the form', async ( {
 	await expect( page ).toHaveURL( /kasa/ );
 } );
 
+test( 'an order waits for consent to the terms', async ( { page } ) => {
+	await openCheckout( page );
+	await page.getByRole( 'radio', { name: /^Kurier/ } ).check();
+	await page.getByRole( 'radio', { name: 'Płatność przy odbiorze' } ).check();
+	await page.getByRole( 'checkbox', { name: /regulamin/ } ).uncheck();
+	await placeOrder( page );
+
+	await expect( page.getByRole( 'alert' ) ).toContainText( 'regulamin' );
+	await expect( page ).toHaveURL( /kasa/ );
+} );
+
 test( 'a bag in sizes goes to the cart only after choosing one', async ( {
 	page,
 } ) => {

@@ -40,6 +40,7 @@ final class Form_Fields {
 	private function reword( string $translation, string $original ): string {
 		return match ( $original ) {
 			'Billing details', 'Billing address', 'Billing &amp; Shipping' => __( 'Twoje dane', 'polish-checkout' ),
+			'terms and conditions' => __( 'regulamin', 'polish-checkout' ),
 			'Filter products'     => __( 'Filtry', 'polish-checkout' ),
 			'Shipping:'           => __( 'Dostawa:', 'polish-checkout' ),
 			'Proceed to checkout' => __( 'Przejdź do kasy', 'polish-checkout' ),

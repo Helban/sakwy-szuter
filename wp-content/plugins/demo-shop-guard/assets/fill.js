@@ -24,6 +24,12 @@
 				$( field ).trigger( 'change' );
 			}
 		} );
+
+		const terms = document.getElementById( 'terms' );
+
+		if ( terms ) {
+			terms.checked = true;
+		}
 	};
 
 	button.addEventListener( 'click', fill );

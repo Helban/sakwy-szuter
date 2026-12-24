@@ -35,6 +35,7 @@ const SHOP_OPTIONS = array(
 	'woocommerce_checkout_address_2_field'              => 'hidden',
 	'woocommerce_enable_order_comments'                 => 'no',
 	'woocommerce_checkout_privacy_policy_text'          => 'Co robimy z danymi, opisuje [privacy_policy].',
+	'woocommerce_checkout_terms_and_conditions_checkbox_text' => 'Znam i akceptuję [terms]',
 	'woocommerce_enable_reviews'                        => 'no',
 	'woocommerce_enable_coupons'                        => 'no',
 	'woocommerce_ship_to_destination'                   => 'billing_only',
