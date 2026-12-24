@@ -29,16 +29,21 @@
 	border-radius: var(--radius);
 }
 
-.product-top .wc-block-product-gallery-large-image img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover !important;
-	aspect-ratio: auto !important;
+.product-top .wc-block-product-gallery .wc-block-product-gallery-large-image__wrapper {
+	aspect-ratio: 1 / 1.08;
 }
 
-.product-top .wc-block-product-gallery-large-image .wc-block-components-product-image {
+.product-top .wc-block-product-gallery .wc-block-components-product-image {
 	width: 100%;
-	aspect-ratio: 1 / 1.08 !important;
+	height: 100%;
+}
+
+/* The photo is taller than its frame; WooCommerce leaves bars at its sides. */
+.product-top .wc-block-product-gallery .wc-block-product-gallery-large-image .wc-block-components-product-image.wc-block-components-product-image img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto !important;
+	object-fit: cover !important;
 }
 
 /* WooCommerce guesses the direction of the strip from the photo's shape,
@@ -47,6 +52,7 @@
 	width: auto !important;
 	max-width: none !important;
 	height: auto !important;
+	aspect-ratio: auto !important;
 	flex-direction: row !important;
 }
 
@@ -126,6 +132,11 @@
 	color: #fff;
 }
 
+.product-buy .wc-block-product-filter-chips__item:focus-visible {
+	outline: 3px solid var(--ink) !important;
+	outline-offset: 3px !important;
+}
+
 .product-buy .wc-block-product-filter-chips__item:disabled {
 	color: var(--quiet);
 	text-decoration: line-through;
@@ -195,7 +206,7 @@
 	font-weight: 600;
 }
 
-.product-buy:has(.single_add_to_cart_button.disabled) .choose-first {
+.product-buy:has([id^="attribute_pa_rozmiar-ramy"]):not(:has([id^="attribute_pa_rozmiar-ramy"][aria-checked="true"])) .choose-first {
 	display: block;
 }
 
@@ -204,10 +215,13 @@
 	padding: 1.1rem 1.25rem;
 	border-radius: var(--radius);
 	background: var(--field);
-	list-style: none;
 }
 
-.promises li + li {
+.promises > * {
+	margin: 0;
+}
+
+.promises > * + * {
 	margin-block-start: 0.6rem;
 }
 
@@ -280,7 +294,7 @@
 		border-radius: 0;
 	}
 
-	.product-top .wc-block-product-gallery-large-image .wc-block-components-product-image {
-		aspect-ratio: 1 / 1 !important;
+	.product-top .wc-block-product-gallery .wc-block-product-gallery-large-image__wrapper {
+		aspect-ratio: 1;
 	}
 }

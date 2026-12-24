@@ -46,6 +46,12 @@ add_action(
 		}
 		if ( is_product() ) {
 			szuter_enqueue_style( 'product' );
+			wp_enqueue_script_module(
+				'szuter-colour-photo',
+				get_theme_file_uri( 'assets/js/colour-photo.js' ),
+				array(),
+				(string) filemtime( get_theme_file_path( 'assets/js/colour-photo.js' ) )
+			);
 		}
 		if ( is_cart() ) {
 			szuter_enqueue_style( 'cart' );

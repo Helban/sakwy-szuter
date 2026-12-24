@@ -32,7 +32,7 @@ final class Status_Page {
 	public function register(): void {
 		add_action( 'woocommerce_thankyou_' . Gateway::ID, $this->render( ... ), 5 );
 		add_action( 'wc_ajax_' . self::ACTION, $this->answer( ... ) );
-		add_filter( 'woocommerce_my_account_my_orders_actions', $this->hide_buttons_while_waiting( ... ), 10, 2 );
+		add_filter( 'woocommerce_my_account_my_orders_actions', $this->hide_order_buttons( ... ), 10, 2 );
 	}
 
 	/**
@@ -52,16 +52,15 @@ final class Status_Page {
 	}
 
 	/**
-	 * Takes away "Pay" and "Cancel" while the bank is being asked: the customer has just paid.
+	 * Takes the buttons from under the order. While the bank is being asked, the customer has just
+	 * paid; after a failure the page already has its own button to pay again.
 	 *
 	 * @param array<string, array<string, string>> $buttons Buttons under the order.
 	 * @param WC_Order                             $order   Order.
 	 * @return array<string, array<string, string>>
 	 */
-	private function hide_buttons_while_waiting( array $buttons, WC_Order $order ): array {
-		$is_waiting = Gateway::ID === $order->get_payment_method() && Confirmation::WAITING === $this->state_in_order( $order );
-
-		return $is_waiting ? array() : $buttons;
+	private function hide_order_buttons( array $buttons, WC_Order $order ): array {
+		return is_order_received_page() && Gateway::ID === $order->get_payment_method() ? array() : $buttons;
 	}
 
 	/**

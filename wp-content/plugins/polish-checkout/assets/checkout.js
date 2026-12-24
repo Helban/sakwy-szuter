@@ -27,13 +27,18 @@
 		const words = simplify( search.value )
 			.split( /[\s,]+/ )
 			.filter( Boolean );
+		let anyMatches = false;
 
 		entries.forEach( ( entry ) => {
-			entry.hidden = ! words.every( ( word ) =>
+			const matches = words.every( ( word ) =>
 				searchable.get( entry ).includes( word )
 			);
+
+			anyMatches ||= matches;
+			// The order goes to the chosen locker, so it stays in view.
+			entry.hidden = ! matches && ! entry.querySelector( ':checked' );
 		} );
-		emptyNote.hidden = entries.some( ( entry ) => ! entry.hidden );
+		emptyNote.hidden = anyMatches;
 	};
 
 	// One rate is a hidden input, several are radio buttons.
@@ -51,6 +56,11 @@
 			.classList.toggle( 'goes-to-locker', goesToLocker );
 	};
 
+	// WooCommerce marks the list after a mistake and never takes the mark off.
+	picker.addEventListener( 'change', () => {
+		picker.removeAttribute( 'aria-invalid' );
+		picker.removeAttribute( 'aria-describedby' );
+	} );
 	search.addEventListener( 'input', filterLockers );
 	search.addEventListener( 'keydown', ( event ) => {
 		if ( event.key === 'Enter' ) {

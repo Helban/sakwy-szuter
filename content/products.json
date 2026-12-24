@@ -1,6 +1,6 @@
 {
 	"categories": [
-		{ "slug": "na-kierownice", "name": "Na kierownicę", "description": "Rzeczy, po które sięgasz w drodze, i śpiwór, który nie zmieści się nigdzie indziej." },
+		{ "slug": "na-kierownice", "name": "Na kierownicę", "description": "Rolka na śpiwór, podręczna torebka i torba na widelec. Tu wkładaj to, co lekkie." },
 		{ "slug": "w-rame", "name": "W ramę", "description": "Najniżej i najbliżej środka roweru. Tu wkładaj to, co ciężkie." },
 		{ "slug": "pod-siodlo", "name": "Pod siodło", "description": "Od pary dętek po ubrania na trzy noce, bez bagażnika." },
 		{ "slug": "na-bagaznik", "name": "Na bagażnik", "description": "Gdy jedziesz na dłużej albo wozisz zakupy." },
@@ -17,7 +17,7 @@
 				"Osiem pasków na rzep trzyma torbę także wtedy, gdy jest pełna. Jeśli paski na dolnej rurze zasłaniają koszyk na bidon, przełóż je wyżej.",
 				"Zamki są wodoszczelne, ale nie lubią piasku. Raz na sezon przetrzyj je wilgotną szmatką i przeciągnij po nich woskiem."
 			],
-			"facts": { "Waga": "210 g (rozmiar M)", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "48 × 27 × 6 cm (rozmiar M)", "Mocowanie": "8 pasków na rzep" }
+			"facts": { "Waga": "210 g (rozmiar M)", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "48 × 27 × 7 cm (rozmiar M)", "Mocowanie": "8 pasków na rzep" }
 		},
 		{
 			"sku": "SZ-POLONINA", "name": "Rolka na kierownicę Połonina", "category": "na-kierownice", "price": "179", "capacity": "9 l", "capacity_range": "3–9 l",
@@ -48,7 +48,7 @@
 				"Potok przypinasz do koszyka z trzema otworami montażowymi na goleni widelca. Koszyk kup osobno, pasuje większość modeli typu cargo.",
 				"Rozłóż ciężar po równo na obie torby. Pół kilograma różnicy ściąga rower na bok."
 			],
-			"facts": { "Waga": "120 g", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "30 cm, średnica 12 cm", "Mocowanie": "2 pasy do koszyka na widelec" }
+			"facts": { "Waga": "120 g", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "31 cm, średnica 12 cm", "Mocowanie": "2 pasy do koszyka na widelec" }
 		},
 		{
 			"sku": "SZ-KLADKA", "name": "Torba na górną rurę Kładka", "category": "w-rame", "price": "99", "capacity": "0,9 l", "capacity_range": "do 2,5 l",
@@ -75,7 +75,7 @@
 			"colours": { "pomarańczowy": "gran-pomaranczowy" },
 			"short": "Zmieści ubrania na trzy dni, a bagażnik nie jest potrzebny. Przód ma usztywniony, więc nie macha na boki.",
 			"long": [
-				"Grań zapinasz na sztycy i na prętach siodełka. Między siodełkiem a oponą musi być 16 cm. Jeśli masz tylne zawieszenie, zmierz ten odstęp, gdy ktoś siedzi na rowerze.",
+				"Grań zapinasz na sztycy i na prętach siodełka. Między siodełkiem a oponą musi być 18 cm. Jeśli masz tylne zawieszenie, zmierz ten odstęp, gdy ktoś siedzi na rowerze.",
 				"Pakuj ją od przodu: najpierw rzeczy ciężkie i zbite, na koniec kurtka. Powietrze wypuścisz zaworkiem z boku."
 			],
 			"facts": { "Waga": "380 g", "Materiał": "nylon 420D z powłoką TPU, spód 840D", "Wymiary": "do 60 cm, średnica 17 cm", "Mocowanie": "2 rzepy na sztycę, 2 klamry na pręty" }

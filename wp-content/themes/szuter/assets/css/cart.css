@@ -35,7 +35,7 @@
 
 .woocommerce-cart-form__cart-item {
 	display: grid;
-	grid-template: "photo name remove" auto "photo price price" auto "photo quantity subtotal" 1fr / 6.5rem 1fr auto;
+	grid-template: "photo name remove" auto "photo price price" auto "photo quantity subtotal" 1fr / 6.5rem minmax(0, 1fr) auto;
 	gap: 0.15rem 1.1rem;
 	padding-block: 1.1rem;
 	border-block-end: 1px solid var(--line);
@@ -212,5 +212,21 @@
 	.cart-collaterals {
 		margin-inline: calc(-1 * var(--gutter));
 		border-radius: 0;
+	}
+}
+
+@media (max-width: 429.98px) {
+
+	.woocommerce-cart-form__cart-item {
+		grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+		column-gap: 0.8rem;
+	}
+
+	.cart-page .step {
+		width: 2.35rem;
+	}
+
+	.cart-page .quantity .qty {
+		width: 2rem;
 	}
 }

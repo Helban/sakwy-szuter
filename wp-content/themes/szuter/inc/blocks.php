@@ -12,10 +12,20 @@ require_once __DIR__ . '/product-facts.php';
 require_once __DIR__ . '/trips.php';
 
 const SZUTER_BLOCKS = array(
-	'packed-bike'   => array( 'Rower z torbami', 'szuter_render_packed_bike' ),
-	'product-facts' => array( 'Wymiary i materiał', 'szuter_render_product_facts' ),
-	'trips'         => array( 'Zestawy na wyjazd', 'szuter_render_trips' ),
+	'delivery-prices' => array( 'Ceny dostawy', 'szuter_render_delivery_prices' ),
+	'packed-bike'     => array( 'Rower z torbami', 'szuter_render_packed_bike' ),
+	'product-facts'   => array( 'Wymiary i materiał', 'szuter_render_product_facts' ),
+	'trips'           => array( 'Zestawy na wyjazd', 'szuter_render_trips' ),
 );
+
+/**
+ * Draws the delivery prices, when the plugin that knows them is on.
+ */
+function szuter_render_delivery_prices(): string {
+	$sentence = class_exists( PolishCheckout\Delivery_Prices::class ) ? PolishCheckout\Delivery_Prices::sentence() : '';
+
+	return '' === $sentence ? '' : '<p class="delivery-prices">' . esc_html( $sentence ) . '</p>';
+}
 
 add_action(
 	'init',

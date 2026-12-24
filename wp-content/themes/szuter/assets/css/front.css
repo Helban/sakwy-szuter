@@ -17,6 +17,9 @@
 	margin: 0;
 	overflow: hidden;
 	background: #97a58a;
+
+	/* In line with the logo, but never so far that the card covers the wheel. */
+	--start: max(var(--gutter), min((100vw - 84rem) / 2, 20vw));
 }
 
 .packed-bike__photo {
@@ -77,8 +80,8 @@
 	position: absolute;
 	inset: 0 auto auto 0;
 	box-sizing: border-box;
-	width: min(56%, 46rem);
-	padding: clamp(1.5rem, 5vh, 3.25rem) 0 9rem var(--gutter);
+	width: max(46rem, 44%);
+	padding: clamp(1.5rem, 5vh, 3.25rem) 0 9rem var(--start);
 	background: radial-gradient(95% 100% at 0 0, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.55) 45%, transparent);
 	pointer-events: none;
 }
@@ -98,7 +101,7 @@
 
 .packed-bike__cards {
 	position: absolute;
-	inset: auto auto clamp(1.25rem, 4vh, 2.5rem) var(--gutter);
+	inset: auto auto clamp(1.25rem, 4vh, 2.5rem) var(--start);
 	width: min(26rem, 34%);
 }
 

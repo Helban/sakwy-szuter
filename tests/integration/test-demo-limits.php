@@ -173,7 +173,9 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 			'checkout'             => array( '/wc/store/v1/checkout', true ),
 			'checkout, no version' => array( '/wc/store/checkout', true ),
 			'paying for an order'  => array( '/wc/store/v1/checkout/12', true ),
-			'products'             => array( '/wc/store/v1/products', false ),
+			'for shopping agents'  => array( '/wc/ucp/v1/checkout-sessions', true ),
+			'cart of an agent'     => array( '/wc/ucp/v1/carts', true ),
+			'cart'                 => array( '/wc/store/v1/cart/add-item', false ),
 		);
 	}
 

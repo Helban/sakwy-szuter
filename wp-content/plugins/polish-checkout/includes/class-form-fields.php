@@ -38,8 +38,14 @@ final class Form_Fields {
 	 * @param string $original    English text.
 	 */
 	private function reword( string $translation, string $original ): string {
+		if ( is_admin() ) {
+			return $translation;
+		}
+
 		return match ( $original ) {
-			'Billing details', 'Billing address', 'Billing &amp; Shipping' => __( 'Twoje dane', 'polish-checkout' ),
+			'Billing details', 'Billing &amp; Shipping' => __( 'Twoje dane', 'polish-checkout' ),
+			// The same words head the address in mail to the owner, where it is somebody else's.
+			'Billing address' => did_action( 'woocommerce_order_details_after_order_table' ) ? __( 'Twoje dane', 'polish-checkout' ) : $translation,
 			'terms and conditions' => __( 'regulamin', 'polish-checkout' ),
 			'Filter products'     => __( 'Filtry', 'polish-checkout' ),
 			'Shipping:'           => __( 'Dostawa:', 'polish-checkout' ),

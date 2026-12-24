@@ -11,6 +11,7 @@ require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/checkout.php';
 require_once __DIR__ . '/inc/descriptions.php';
+require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/photos.php';
 
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
@@ -27,6 +28,8 @@ add_action(
 	static function (): void {
 		remove_theme_support( 'core-block-patterns' );
 		add_theme_support( 'woocommerce' );
+		// The excerpt of a page is its description for search engines.
+		add_post_type_support( 'page', 'excerpt' );
 		add_editor_style( 'style.css' );
 	}
 );

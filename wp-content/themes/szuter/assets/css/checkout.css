@@ -120,7 +120,7 @@ form.checkout:has(> .woocommerce-NoticeGroup) > .order-summary {
 	margin-inline-end: auto;
 }
 
-form.checkout input:is([type="radio"], [type="checkbox"]) {
+.checkout-page input:is([type="radio"], [type="checkbox"]) {
 	flex: none;
 	width: 1.35rem;
 	height: 1.35rem;
@@ -176,7 +176,7 @@ form.checkout input:is([type="radio"], [type="checkbox"]) {
 	color: inherit;
 }
 
-form.checkout .input-text {
+.checkout-page .input-text {
 	display: block;
 	width: 100%;
 	min-height: 3.1rem;
@@ -192,12 +192,12 @@ form.checkout .input-text {
 	font: 500 1.0625rem/1.3 var(--wp--preset--font-family--text);
 }
 
-form.checkout .input-text:focus {
+.checkout-page .input-text:focus {
 	border-color: var(--ink);
 	outline: 0;
 }
 
-form.checkout .woocommerce-invalid .input-text {
+.checkout-page .woocommerce-invalid .input-text {
 	border-color: #b32a00;
 }
 
@@ -382,6 +382,38 @@ form.checkout .woocommerce-invalid .input-text {
 .blockUI.blockOverlay {
 	background: #fff !important;
 	opacity: 0.5 !important;
+}
+
+/* Paying again for an order: the same form without the address. */
+.woocommerce-order-pay .back-to-cart {
+	display: none;
+}
+
+.woocommerce-order-pay .checkout-page {
+	--wp--style--global--content-size: 44rem;
+}
+
+#order_review .shop_table {
+	width: 100%;
+	margin-block-end: 1.75rem;
+	border-collapse: collapse;
+}
+
+#order_review .shop_table thead {
+	display: none;
+}
+
+#order_review .shop_table :is(th, td) {
+	padding: 0.6rem 0;
+	border-block-end: 1px solid var(--line);
+	font-weight: 450;
+	text-align: start;
+	vertical-align: top;
+}
+
+#order_review .shop_table :is(td, th):last-child {
+	padding-inline-start: 1rem;
+	text-align: end;
 }
 
 .woocommerce-order > * {

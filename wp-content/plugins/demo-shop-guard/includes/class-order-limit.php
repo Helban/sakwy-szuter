@@ -69,9 +69,10 @@ final class Order_Limit {
 	}
 
 	/**
-	 * Closes the second way to the checkout, which the shop's pages do not use and which knows
-	 * nothing about the limit. Requests sent in a batch come through here one by one, so the
-	 * batch itself stays open: the product page adds to the cart with it.
+	 * Lets visitors change nothing through the shop's APIs but the cart. WooCommerce has several
+	 * checkouts there and adds new ones, none of which knows about the limit. Requests sent in a
+	 * batch come through here one by one, so the batch itself stays open: the product page adds to
+	 * the cart with it.
 	 *
 	 * @param mixed           $reply   Answer prepared by somebody else, or null.
 	 * @param \WP_REST_Server $server  Server.
@@ -79,7 +80,12 @@ final class Order_Limit {
 	 * @return mixed
 	 */
 	private function close_api_checkout( mixed $reply, \WP_REST_Server $server, WP_REST_Request $request ): mixed {
-		if ( 1 !== preg_match( '#^/wc/store(/v\d+)?/checkout\b#i', $request->get_route() ) ) {
+		$route        = strtolower( $request->get_route() );
+		$is_shop_api  = str_starts_with( $route, '/wc/' );
+		$only_reads   = in_array( $request->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true ) && ! str_contains( $route, '/checkout' );
+		$changes_cart = 1 === preg_match( '#^/wc/store(/v\d+)?/(cart|batch)\b#', $route );
+
+		if ( ! $is_shop_api || $only_reads || $changes_cart || current_user_can( 'edit_shop_orders' ) ) {
 			return $reply;
 		}
 

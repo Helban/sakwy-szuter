@@ -140,6 +140,30 @@ test( 'a sold out bag cannot be bought', async ( { page } ) => {
 	).toBeHidden();
 } );
 
+test( 'a guest pays again after a payment that failed', async ( { page } ) => {
+	const payAgain = wp(
+		'eval',
+		`$order = wc_create_order();
+		$order->add_product( wc_get_product( wc_get_product_id_by_sku( "SZ-KAMYK" ) ) );
+		$order->calculate_totals();
+		$order->update_status( "failed" );
+		echo wp_make_link_relative( $order->get_checkout_payment_url() );`
+	).trim();
+
+	await page.goto( payAgain );
+	await page.getByLabel( 'Kod BLIK' ).fill( '654321' );
+	await page.getByRole( 'checkbox', { name: /regulamin/ } ).check();
+	await page.getByRole( 'button', { name: 'Opłać zamówienie' } ).click();
+
+	await expect( page ).toHaveURL( /order-received/ );
+	await expect( page.getByRole( 'heading', { level: 1 } ) ).toHaveText(
+		'Dziękujemy. Mamy Twoje zamówienie.'
+	);
+	await expect( page.getByText( /^Zapłacone\./ ) ).toBeVisible( {
+		timeout: 45_000,
+	} );
+} );
+
 test( 'nobody reads an order without its key', async ( { request } ) => {
 	const orderId = wp(
 		'eval',

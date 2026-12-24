@@ -23,3 +23,12 @@ add_action(
 	},
 	0
 );
+
+add_action(
+	'woocommerce_before_thankyou',
+	static function ( int $order_id ): void {
+		if ( wc_get_order( $order_id )->has_status( 'failed' ) ) {
+			printf( '<h1 class="woocommerce-thankyou-order-received">%s</h1>', esc_html__( 'Płatność się nie udała', 'szuter' ) );
+		}
+	}
+);
