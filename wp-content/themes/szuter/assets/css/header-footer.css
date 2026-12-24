@@ -52,6 +52,11 @@
 	padding: 0;
 }
 
+/* Safari draws its clearing cross even in a field folded to nothing. */
+.bag-search.wp-block-search__searchfield-hidden .wp-block-search__input {
+	visibility: hidden;
+}
+
 .bag-search .wp-block-search__button {
 	min-width: 3rem;
 	min-height: 3rem;
