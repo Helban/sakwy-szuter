@@ -31,5 +31,10 @@ add_action(
 	}
 );
 
-// "Do koszyka" on the front page has to end in the cart, not on the page it was sent to.
-add_filter( 'woocommerce_add_to_cart_redirect', static fn ( $address ) => is_admin() ? $address : wc_get_cart_url() );
+// A bag sent with a form ends in the cart under its own address, so refreshing the page does not
+// add it again. Links such as /kasa/?add-to-cart=12 still lead where they say.
+add_filter(
+	'woocommerce_add_to_cart_redirect',
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only compared.
+	static fn ( $address ) => 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ? wc_get_cart_url() : $address
+);

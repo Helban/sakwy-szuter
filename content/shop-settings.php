@@ -10,6 +10,8 @@
 defined( 'ABSPATH' ) || exit;
 
 const SHOP_OPTIONS = array(
+	'blogname'                                          => 'Sakwy Szuter',
+	'blogdescription'                                   => 'Torby rowerowe na kierownicę, w ramę, pod siodło i na bagażnik',
 	'woocommerce_default_country'                       => 'PL',
 	'woocommerce_allowed_countries'                     => 'specific',
 	'woocommerce_specific_allowed_countries'            => array( 'PL' ),
@@ -69,6 +71,7 @@ const SHOP_PAGES = array(
 	'shop'     => array(
 		'title'   => 'Wszystkie torby',
 		'slug'    => 'sklep',
+		'excerpt' => 'Torby na kierownicę, w ramę, pod siodło i na bagażnik. Wybierz miejsce na rowerze, pojemność i kolor.',
 		'content' => '',
 	),
 );
@@ -87,6 +90,7 @@ function szuter_set_up_pages(): void {
 				'post_title'   => $page['title'],
 				'post_name'    => $page['slug'] ?? sanitize_title( $page['title'] ),
 				'post_content' => $page['content'],
+				'post_excerpt' => $page['excerpt'] ?? '',
 			),
 			true
 		);

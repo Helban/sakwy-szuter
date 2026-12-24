@@ -176,8 +176,9 @@
 }
 
 .product-buy .wp-block-woocommerce-add-to-cart-with-options .wp-element-button.disabled {
-	background: var(--field);
-	color: var(--quiet);
+	background: var(--field) !important;
+	color: var(--quiet) !important;
+	opacity: 1 !important;
 }
 
 .product-buy .wc-block-product-stock-indicator,

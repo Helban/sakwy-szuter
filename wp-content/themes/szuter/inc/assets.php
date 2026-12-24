@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 
 // Room for all styles of one page: by default WordPress stops at 40 kB and links the rest.
-add_filter( 'styles_inline_size_limit', static fn (): int => 80 * KB_IN_BYTES );
+add_filter( 'styles_inline_size_limit', static fn (): int => 120 * KB_IN_BYTES );
 
 /**
  * Loads a stylesheet of the theme, printed inside the page instead of blocking the first paint.
@@ -81,6 +81,22 @@ add_action(
 		}
 	},
 	100
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		// WooCommerce links a dozen small files. With a path set, WordPress prints them inside the
+		// page, and a phone shows the photo without waiting for each of them.
+		foreach ( wp_styles()->registered as $handle => $style ) {
+			$in_plugin = strstr( (string) $style->src, '/plugins/woocommerce/assets/client/blocks/' );
+
+			if ( false !== $in_plugin && ! wp_styles()->get_data( $handle, 'path' ) ) {
+				wp_style_add_data( $handle, 'path', WP_CONTENT_DIR . strtok( $in_plugin, '?' ) );
+			}
+		}
+	},
+	PHP_INT_MAX
 );
 
 add_action(

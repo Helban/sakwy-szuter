@@ -66,7 +66,7 @@ function szuter_render_packed_bike(): string {
 		<div class="packed-bike__photo">
 			<div class="packed-bike__frame">
 				<picture>
-					<source media="(max-width: 899px)" type="image/avif" srcset="<?php echo esc_attr( szuter_hero_sources( 'tall', array( 640, 900, 1300 ) ) ); ?>" sizes="110vw">
+					<source media="(max-width: 899px)" type="image/avif" srcset="<?php echo esc_attr( szuter_hero_sources( 'tall', array( 640, 780, 1000, 1300 ) ) ); ?>" sizes="108vw">
 					<source type="image/avif" srcset="<?php echo esc_attr( szuter_hero_sources( 'wide', array( 1280, 1920, 2720 ) ) ); ?>" sizes="100vw">
 					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/hero/wide-1280.webp' ) ); ?>" width="1280" height="720" fetchpriority="high"
 						alt="<?php esc_attr_e( 'Rower z pięcioma pomarańczowymi torbami przy drewnianym płocie na mokrej szutrowej drodze', 'szuter' ); ?>">

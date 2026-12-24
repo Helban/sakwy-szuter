@@ -11,10 +11,10 @@
 			"sku": "SZ-MIEDZA", "name": "Torba w ramę Miedza", "category": "w-rame", "price": "219", "capacity": "4,5 l", "capacity_range": "3–9 l",
 			"colours": { "pomarańczowy": "miedza-pomaranczowy", "grafitowy": "miedza-grafitowy", "oliwkowy": "miedza-oliwkowy" },
 			"sizes": [ "S", "M", "L" ], "sold_out": [ "oliwkowy L" ], "gallery": [ "miedza-na-rowerze" ],
-			"short": "Wypełnia trójkąt ramy. Górna kieszeń na narzędzia i jedzenie, dolna na rzeczy, których szukasz rzadko.",
+			"short": "Wypełnia cały trójkąt ramy. W górnej kieszeni wozisz narzędzia i jedzenie, w dolnej to, po co sięgasz rzadko.",
 			"long": [
-				"Miedzę szyjemy w trzech rozmiarach, bo trójkąt ramy w rowerze S i L różni się o kilkanaście centymetrów. Zmierz górną rurę od główki do rury podsiodłowej: do 50 cm wybierz S, do 56 cm M, powyżej L.",
-				"Osiem pasków na rzep trzyma torbę także wtedy, gdy jest pełna. Paski na dolnej rurze przełożysz, jeśli przeszkadzają w koszyku na bidon.",
+				"Miedzę szyjemy w trzech rozmiarach, bo trójkąt ramy w rowerze S i L różni się o kilkanaście centymetrów. Zmierz górną rurę od główki do rury podsiodłowej: do 50 cm wybierz S, od 50 do 56 cm M, powyżej 56 cm L.",
+				"Osiem pasków na rzep trzyma torbę także wtedy, gdy jest pełna. Jeśli paski na dolnej rurze zasłaniają koszyk na bidon, przełóż je wyżej.",
 				"Zamki są wodoszczelne, ale nie lubią piasku. Raz na sezon przetrzyj je wilgotną szmatką i przeciągnij po nich woskiem."
 			],
 			"facts": { "Waga": "210 g (rozmiar M)", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "48 × 27 × 6 cm (rozmiar M)", "Mocowanie": "8 pasków na rzep" }
@@ -33,7 +33,7 @@
 		{
 			"sku": "SZ-PRZELECZ", "name": "Torebka na kierownicę Przełęcz", "category": "na-kierownice", "price": "129", "capacity": "2,4 l", "capacity_range": "do 2,5 l",
 			"colours": { "grafitowy": "przelecz-grafitowy" },
-			"short": "Telefon, portfel i batony pod ręką. Z boku siatka na folię po batonie.",
+			"short": "Zmieści telefon, portfel i batony. Z boku ma siatkę na papierki.",
 			"long": [
 				"Zamek otworzysz jedną ręką w czasie jazdy, bo torebka trzyma się kierownicy dwoma paskami i nie ucieka.",
 				"Po zdjęciu z roweru doczepisz pasek na ramię. Pasek jest w zestawie."
@@ -43,29 +43,29 @@
 		{
 			"sku": "SZ-POTOK", "name": "Torba na widelec Potok", "category": "na-kierownice", "price": "119", "capacity": "3,5 l", "capacity_range": "3–9 l",
 			"colours": { "oliwkowy": "potok-oliwkowy" },
-			"short": "Na kuchenkę, garnek albo kurtkę przeciwdeszczową. Sprzedajemy ją na sztuki, na widelec wchodzą dwie.",
+			"short": "Mieści kuchenkę, garnek albo kurtkę przeciwdeszczową. Cena jest za jedną torbę, a na widelec wejdą dwie, po jednej z każdej strony.",
 			"long": [
 				"Potok przypinasz do koszyka z trzema otworami montażowymi na goleni widelca. Koszyk kup osobno, pasuje większość modeli typu cargo.",
-				"Obie torby pakuj tak samo ciężko. Różnica pół kilograma ściąga rower na bok."
+				"Rozłóż ciężar po równo na obie torby. Pół kilograma różnicy ściąga rower na bok."
 			],
 			"facts": { "Waga": "120 g", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "30 cm, średnica 12 cm", "Mocowanie": "2 pasy do koszyka na widelec" }
 		},
 		{
 			"sku": "SZ-KLADKA", "name": "Torba na górną rurę Kładka", "category": "w-rame", "price": "99", "capacity": "0,9 l", "capacity_range": "do 2,5 l",
 			"colours": { "pomarańczowy": "kladka-pomaranczowy" },
-			"short": "Leży zaraz za mostkiem. Zmieści telefon do 6,7 cala, powerbank i dwa żele.",
+			"short": "Przypinasz ją zaraz za mostkiem. Zmieści telefon do 6,7 cala, powerbank i dwa żele.",
 			"long": [
 				"Miękki środek nie rysuje ekranu, a otwór z przodu przepuści kabel do nawigacji.",
-				"Kładka jest wąska na 5 cm, więc nie ociera kolan przy pedałowaniu na stojąco."
+				"Kładka ma tylko 5 cm szerokości, więc nie ociera kolan przy pedałowaniu na stojąco."
 			],
 			"facts": { "Waga": "95 g", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "22 × 9 × 5 cm", "Mocowanie": "2 paski na rzep" }
 		},
 		{
 			"sku": "SZ-SCIEZKA", "name": "Torba w pół ramy Ścieżka", "category": "w-rame", "price": "149", "capacity": "2,2 l", "capacity_range": "do 2,5 l",
 			"colours": { "oliwkowy": "sciezka-oliwkowy" },
-			"short": "Zostawia miejsce na dwa bidony, a pompka i dętki jadą nisko i cicho.",
+			"short": "Zajmuje górną część ramy, więc pod nią zostaje miejsce na dwa bidony. Zmieści pompkę i dętki.",
 			"long": [
-				"Wybierz Ścieżkę zamiast Miedzy, jeśli wozisz wodę w ramie. Ma jedną długą komorę i kieszeń na klucze po drugiej stronie.",
+				"Wybierz Ścieżkę zamiast Miedzy, jeśli wozisz wodę w ramie. Ma jedną długą komorę, a z lewej strony płaską kieszeń na klucze.",
 				"Pasuje do ram od rozmiaru S. W najmniejszych sprawdź, czy pod torbą wyjmiesz bidon."
 			],
 			"facts": { "Waga": "130 g", "Materiał": "nylon 420D z powłoką TPU", "Wymiary": "44 × 10 × 5 cm", "Mocowanie": "5 pasków na rzep" }
@@ -73,17 +73,17 @@
 		{
 			"sku": "SZ-GRAN", "name": "Torba podsiodłowa Grań", "category": "pod-siodlo", "price": "239", "capacity": "11 l", "capacity_range": "10 l i więcej",
 			"colours": { "pomarańczowy": "gran-pomaranczowy" },
-			"short": "Ubrania na trzy dni bez bagażnika. Sztywny nos trzyma ją w miejscu, więc nie macha na boki.",
+			"short": "Zmieści ubrania na trzy dni, a bagażnik nie jest potrzebny. Przód ma usztywniony, więc nie macha na boki.",
 			"long": [
-				"Grań zapinasz na sztycy i na prętach siodełka. Od siodełka do opony potrzebuje 16 cm, zmierz to z osobą na rowerze, jeśli masz tylne zawieszenie.",
-				"Pakuj ją od nosa: najpierw rzeczy ciężkie i zbite, na koniec kurtka. Powietrze wypuścisz zaworkiem z boku."
+				"Grań zapinasz na sztycy i na prętach siodełka. Między siodełkiem a oponą musi być 16 cm. Jeśli masz tylne zawieszenie, zmierz ten odstęp, gdy ktoś siedzi na rowerze.",
+				"Pakuj ją od przodu: najpierw rzeczy ciężkie i zbite, na koniec kurtka. Powietrze wypuścisz zaworkiem z boku."
 			],
 			"facts": { "Waga": "380 g", "Materiał": "nylon 420D z powłoką TPU, spód 840D", "Wymiary": "do 60 cm, średnica 17 cm", "Mocowanie": "2 rzepy na sztycę, 2 klamry na pręty" }
 		},
 		{
 			"sku": "SZ-KAMYK", "name": "Torebka podsiodłowa Kamyk", "category": "pod-siodlo", "price": "59", "capacity": "0,6 l", "capacity_range": "do 2,5 l",
 			"colours": { "grafitowy": "kamyk-grafitowy" },
-			"short": "Dętka, łyżki i klucz. Zakładasz raz i zapominasz, że ją masz.",
+			"short": "Mieści dętkę, łyżki i klucz. Przypinasz ją raz i wozisz cały sezon.",
 			"long": [
 				"W środku są dwie gumki, które trzymają narzędzia, żeby nie dzwoniły.",
 				"Z tyłu jest szlufka na lampkę z klipsem."
@@ -93,7 +93,7 @@
 		{
 			"sku": "SZ-SZCZYT", "name": "Torba podsiodłowa Szczyt", "category": "pod-siodlo", "price": "279", "capacity": "16 l", "capacity_range": "10 l i więcej",
 			"colours": { "oliwkowy": "szczyt-oliwkowy" }, "sold_out": [ "*" ],
-			"short": "Większa siostra Grani, na tydzień w drodze. Na wierzchu guma na mokrą kurtkę.",
+			"short": "Pojemniejsza wersja Grani, na tygodniowy wyjazd. Mokrą kurtkę wsuniesz pod gumę na wierzchu.",
 			"long": [
 				"Szczyt potrzebuje 20 cm między siodełkiem a oponą. Przy ramie S zwykle lepiej sprawdza się Grań.",
 				"Dwa boczne pasy ściągają torbę, gdy jest w połowie pusta."
@@ -114,9 +114,9 @@
 		{
 			"sku": "SZ-DOLINA-2", "name": "Komplet dwóch sakw Dolina", "category": "na-bagaznik", "price": "549", "capacity": "40 l", "capacity_range": "10 l i więcej",
 			"colours": { "pomarańczowy": "dolina-komplet-pomaranczowy" },
-			"short": "Dwie sakwy Dolina taniej o 29 zł. Czterdzieści litrów to namiot, śpiwór i kuchnia dla dwóch osób.",
+			"short": "Komplet jest o 29 zł tańszy niż dwie sakwy kupione osobno. Zmieścisz w nim namiot, śpiwór i kuchenkę.",
 			"long": [
-				"To te same sakwy, które sprzedajemy pojedynczo. Każdą zapniesz z dowolnej strony.",
+				"To te same sakwy, które sprzedajemy pojedynczo. Każdą zapniesz z lewej albo z prawej strony bagażnika.",
 				"Ciężkie rzeczy dziel po równo i wkładaj na dno."
 			],
 			"facts": { "Waga": "1720 g", "Materiał": "poliester 600D z powłoką PVC", "Wymiary": "2 × 42 × 30 × 17 cm", "Mocowanie": "po 2 haki i dolnym zaczepie" }
@@ -124,7 +124,7 @@
 		{
 			"sku": "SZ-TOBOL", "name": "Worek na bagażnik Tobół", "category": "na-bagaznik", "price": "199", "capacity": "30 l", "capacity_range": "10 l i więcej",
 			"colours": { "oliwkowy": "tobol-oliwkowy" },
-			"short": "Kładziesz go w poprzek bagażnika, nad sakwami. Po zejściu z roweru niesiesz jak zwykłą torbę.",
+			"short": "Kładziesz go w poprzek bagażnika, nad sakwami. Po zejściu z roweru niesiesz go jak zwykłą torbę.",
 			"long": [
 				"Rolowane są oba końce, dlatego namiot wsuniesz z boku, bez wypakowywania reszty.",
 				"Dwa pasy obejmują worek razem z bagażnikiem. Nie potrzebujesz dodatkowych gum."
@@ -135,14 +135,14 @@
 			"sku": "SZ-RZEP", "name": "Paski na rzep, 4 sztuki", "category": "drobiazgi", "price": "35",
 			"colours": { "czarny": "rzep-czarny" },
 			"short": "Zapasowe paski do naszych toreb. Przydadzą się też do pompki, kijka od namiotu i mokrych butów.",
-			"long": [ "Mają 45 cm długości i 2,5 cm szerokości. Przytnij je nożyczkami, końcówki nie trzeba opalać." ],
+			"long": [ "Mają 45 cm długości i 2,5 cm szerokości. Za długie skrócisz nożyczkami, końcówek nie trzeba opalać." ],
 			"facts": { "Waga": "48 g (komplet)", "Materiał": "nylon", "Wymiary": "45 × 2,5 cm" }
 		},
 		{
 			"sku": "SZ-KAPOK", "name": "Worek wodoszczelny Kapok", "category": "drobiazgi", "price": "45", "capacity": "8 l", "capacity_range": "3–9 l",
 			"colours": { "szary": "kapok-szary" },
 			"short": "Lekki worek do środka sakwy. Prześwituje, więc skarpetki znajdziesz bez wysypywania wszystkiego.",
-			"long": [ "Zroluj brzeg trzy razy i zepnij klamrę. Kapok chroni przed deszczem i rozlanym bidonem, ale nie jest do nurkowania." ],
+			"long": [ "Zroluj brzeg trzy razy i zepnij klamrę. Kapok chroni przed deszczem i rozlanym bidonem, ale nie zanurzaj go w wodzie." ],
 			"facts": { "Waga": "52 g", "Materiał": "nylon 30D z powłoką silikonową", "Wymiary": "35 cm, średnica 18 cm" }
 		}
 	]

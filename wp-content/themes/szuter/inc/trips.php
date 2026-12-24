@@ -33,7 +33,7 @@ function szuter_render_trips(): string {
 	ob_start();
 	?>
 	<section class="trips">
-		<h2><?php esc_html_e( 'Na ile jedziesz?', 'szuter' ); ?></h2>
+		<h2><?php esc_html_e( 'Na jak długo jedziesz?', 'szuter' ); ?></h2>
 		<ul>
 			<?php
 			foreach ( SZUTER_TRIPS as $length => $skus ) {
