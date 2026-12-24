@@ -20,8 +20,8 @@ const SZUTER_ATTRIBUTES = array(
 	'rozmiar-ramy' => 'Rozmiar ramy',
 	'pojemnosc'    => 'Pojemność',
 );
-// Bags return to the shelf after an hour, so even two full hours of 60 orders by 5 pieces do not empty it.
-const SZUTER_STOCK = 600;
+// An order holds its bags for up to two hours, which can touch three clock hours: 3 x 60 orders x 5 pieces.
+const SZUTER_STOCK = 1000;
 
 /**
  * Creates the attributes customers filter by.
