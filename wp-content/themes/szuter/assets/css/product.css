@@ -129,6 +129,19 @@
 	cursor: pointer;
 }
 
+/* Without this "Dodaj do koszyka" takes three lines on narrow phones. */
+@media (max-width: 359.98px) {
+
+	.product-buy .quantity button,
+	.product-buy .quantity input.qty {
+		width: 2rem;
+	}
+
+	.product-buy .wp-block-woocommerce-add-to-cart-with-options .wp-element-button {
+		padding-inline: 0.5rem;
+	}
+}
+
 .product-buy .wp-block-woocommerce-add-to-cart-with-options .wp-element-button.disabled {
 	background: var(--field) !important;
 	color: var(--quiet) !important;
