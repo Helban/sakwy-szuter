@@ -120,6 +120,20 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 		$this->assertFalse( comments_open( $post_id ) );
 	}
 
+	public function test_visitors_cannot_list_accounts(): void {
+		wp_set_current_user( 0 );
+
+		$this->assertSame( 401, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/users' ) )->get_status() );
+	}
+
+	public function test_made_up_products_are_not_offered_to_search_engines(): void {
+		$product = current( $this->create_order()->get_items() )->get_product();
+
+		WC()->structured_data->generate_product_data( $product );
+
+		$this->assertNotContains( 'Product', array_column( WC()->structured_data->get_data(), '@type' ) );
+	}
+
 	public function test_abandoned_form_disappears_after_a_day(): void {
 		global $wpdb;
 

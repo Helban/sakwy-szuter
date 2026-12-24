@@ -51,6 +51,7 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
   would go around the limit.
 - Products go back on the shelf after an hour, orders are deleted after a day together with the customer's row in the
   WooCommerce reports, an abandoned form a day after the last visit. Comments are closed. The IP address and the browser are never saved.
+- Search engines get no product data with prices, because nobody can buy here. Account names are hidden from visitors.
 - The parcel lockers are made up. The InPost map needs a token from an account with company and invoice details.
 - Delivery prices are typed with VAT. WooCommerce's own flat rate wants a price without it.
 - With a parcel locker the street, postcode and town are neither required nor kept.

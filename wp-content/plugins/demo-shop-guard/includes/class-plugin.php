@@ -28,6 +28,7 @@ final class Plugin {
 		( new Mail_Preview() )->register();
 		( new Data_Retention() )->register();
 		( new Closed_Comments() )->register();
+		( new Public_Face() )->register();
 		( new Notices( $this->plugin_file ) )->register();
 
 		register_deactivation_hook( $this->plugin_file, Data_Retention::stop( ... ) );
