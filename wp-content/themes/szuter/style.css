@@ -74,16 +74,21 @@ p {
 }
 
 /* The chosen colour and size, wherever a product is listed: a line for each. */
-dl.variation {
+dl.variation,
+.wc-item-meta {
 	margin: 0.15rem 0 0;
+	padding: 0;
 	font-size: 0.9375rem;
 	font-weight: 450;
 	color: var(--quiet);
+	list-style: none;
 }
 
-dl.variation :is(dt, dd, p) {
+dl.variation :is(dt, dd, p),
+ul.wc-item-meta li > :is(p, strong) {
 	display: inline;
 	margin: 0;
+	font-weight: 450;
 }
 
 dl.variation dd::after {

@@ -69,24 +69,6 @@
 	display: none;
 }
 
-.woocommerce-order-details .wc-item-meta {
-	margin: 0.15rem 0 0;
-	padding: 0;
-	list-style: none;
-	font-size: 0.9375rem;
-	color: var(--quiet);
-}
-
-.woocommerce-order-details .wc-item-meta :is(p, strong) {
-	display: inline;
-	margin: 0;
-	font-weight: 450;
-}
-
-.woocommerce-order-details .wc-item-meta li {
-	display: block;
-}
-
 .woocommerce-order-details td:last-child {
 	padding-inline-start: 1rem;
 	text-align: end;

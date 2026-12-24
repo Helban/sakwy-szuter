@@ -27,6 +27,15 @@
 	border-radius: 4px;
 }
 
+.wc-block-components-product-details > span:not([hidden]) {
+	display: block;
+}
+
+/* The slash between features, needless once each has a line of its own. */
+.wc-block-components-product-details > span > [aria-hidden="true"] {
+	display: none;
+}
+
 .wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button {
 	min-width: 2.75rem;
 	min-height: 2.75rem;

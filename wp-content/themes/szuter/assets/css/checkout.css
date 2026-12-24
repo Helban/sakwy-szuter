@@ -229,6 +229,20 @@ form.checkout:has(> .woocommerce-NoticeGroup) > .order-summary {
 	width: 100%;
 	margin-block-end: 1.75rem;
 	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.woocommerce-order-pay .shop_table .product-name {
+	width: 48%;
+}
+
+.woocommerce-order-pay .shop_table td.product-quantity {
+	width: 12%;
+}
+
+.woocommerce-order-pay .shop_table small {
+	display: block;
+	color: var(--quiet);
 }
 
 .woocommerce-order-pay .shop_table thead {
