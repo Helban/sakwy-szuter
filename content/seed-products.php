@@ -20,8 +20,8 @@ const SZUTER_ATTRIBUTES = array(
 	'rozmiar-ramy' => 'Rozmiar ramy',
 	'pojemnosc'    => 'Pojemność',
 );
-// Enough for a day of orders within the limits of the demo.
-const SZUTER_STOCK = 60;
+// Bags return to the shelf after an hour, so even two full hours of 60 orders by 5 pieces do not empty it.
+const SZUTER_STOCK = 600;
 
 /**
  * Creates the attributes customers filter by.
