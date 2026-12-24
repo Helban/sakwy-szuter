@@ -1,8 +1,8 @@
 # Sakwy Szuter
 
-A demo shop with bicycle bags on WordPress 7.2 and WooCommerce 11.4, in Polish, where a stranger can go through the whole purchase on a phone:
-choose a parcel locker, pay with a test BLIK code and land on the thank-you page. The company is made up and nothing
-is ever sent.
+A demo shop with bicycle bags on WordPress 7.2 and WooCommerce 11.4, in Polish, where a stranger can go through the
+whole purchase on a phone: choose a parcel locker, pay with a test BLIK code and land on the thank-you page. The
+company is made up and nothing is ever sent.
 
 ## Run it locally
 
@@ -50,11 +50,11 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 - The customer lands on the thank-you page before the bank answers. The page asks for the state every three seconds;
   a scheduled check covers a customer who closed it. The sandbox confirms a payment after about 20 seconds.
 - No mail leaves the site. The confirmation is kept with the order and shown on the thank-you page.
-- One connection can place 6 orders in a clock hour, everybody together 60, up to 5 pieces
-  of a product. The Store API checkout is closed, because it
-  would go around the limit.
+- One connection can place 6 orders in a clock hour, everybody together 60, up to 5 pieces of a product. The Store API
+  checkout is closed, because it would go around the limit.
 - Products go back on the shelf after an hour, orders are deleted after a day together with the customer's row in the
-  WooCommerce reports, an abandoned form a day after the last visit. Comments are closed. The IP address and the browser are never saved.
+  WooCommerce reports, an abandoned form a day after the last visit. Comments are closed. The IP address and the
+  browser are never saved with an order; the limit keeps a hash of the address for up to two hours.
 - On a server, call `wp cron event run --due-now` from the system's cron every 15 minutes. Without it orders are deleted
   only when somebody visits, and the privacy policy promises a day.
 - Search engines and shared links get no prices, because nobody can buy here. Account names are hidden from visitors.
