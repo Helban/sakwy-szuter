@@ -1,8 +1,8 @@
-# Demo WooCommerce shop
+# Sakwy Szuter
 
-A Polish shop on WordPress 7.2 and WooCommerce 11.4 where a stranger can go through the whole purchase on a phone:
+A demo shop with bicycle bags on WordPress 7.2 and WooCommerce 11.4, in Polish, where a stranger can go through the whole purchase on a phone:
 choose a parcel locker, pay with a test BLIK code and land on the thank-you page. The company is made up and nothing
-is ever sent. The theme and the products are not here yet.
+is ever sent.
 
 ## Run it locally
 
@@ -12,6 +12,7 @@ is ever sent. The theme and the products are not here yet.
     npx wp-env run cli wp language core install pl_PL --activate
     npx wp-env run cli wp language plugin install woocommerce pl_PL
     npx wp-env run cli wp eval-file wp-content/site-content/shop-settings.php --user=admin
+    npx wp-env run cli wp eval-file wp-content/site-content/seed-products.php --user=admin
 
 BLIK shows up in the checkout once `wp-config.php` has the secret key of a Stripe sandbox:
 
@@ -26,7 +27,8 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 | `wp-content/plugins/polish-checkout` | shorter order form, parcel locker and courier delivery |
 | `wp-content/plugins/blik-sandbox-gateway` | BLIK through the Stripe sandbox |
 | `wp-content/plugins/demo-shop-guard` | order limit, mail trap, deleting data after a day, notices for visitors |
-| `content` | shop settings, to be run with WP-CLI |
+| `wp-content/themes/szuter` | the look: templates, styles for each page, photo sizes |
+| `content` | shop settings, products and photos, to be run with WP-CLI |
 | `tests/integration` | PHPUnit |
 | `tests/browser` | Playwright, the purchase on a phone |
 
@@ -51,4 +53,5 @@ Node 24 is needed. Without Composer on the host: `docker run --rm -u "$(id -u):$
 - The parcel lockers are made up. The InPost map needs a token from an account with company and invoice details.
 - Delivery prices are typed with VAT. WooCommerce's own flat rate wants a price without it.
 - With a parcel locker the street, postcode and town are neither required nor kept.
+- The theme drops WooCommerce's own styles, and jQuery everywhere but in the cart and the checkout.
 - The cart and the checkout are the classic shortcodes: ready HTML reaches a phone sooner than the block versions.

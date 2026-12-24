@@ -1,28 +1,31 @@
 const { test, expect } = require( '@playwright/test' );
 const { execFileSync } = require( 'child_process' );
 
+const FRAME_BAG = '/produkt/torba-w-rame-miedza/';
+const SMALL_BAG = '/produkt/torebka-podsiodlowa-kamyk/';
+
 const wp = ( ...command ) =>
 	execFileSync( 'npx', [ 'wp-env', 'run', 'cli', 'wp', ...command ], {
 		encoding: 'utf8',
 		stdio: [ 'ignore', 'pipe', 'ignore' ],
 	} );
 
-const openCheckout = async ( page ) => {
-	await page.goto( '/sklep/' );
-	await page
-		.getByRole( 'main' )
-		.getByRole( 'heading', { level: 2 } )
-		.first()
-		.getByRole( 'link' )
-		.click();
-	await page
-		.getByRole( 'button', { name: 'Dodaj do koszyka' } )
-		.first()
-		.click();
+const addToCart = async ( page, address ) => {
+	await page.goto( address );
+	await page.getByRole( 'button', { name: 'Dodaj do koszyka' } ).click();
 	await expect(
-		page.getByText( /do koszyka\.$|dodan. do koszyka/i ).first()
+		page
+			.getByRole( 'dialog' )
+			.getByRole( 'link', { name: 'Przejdź do kasy' } )
 	).toBeVisible();
-	await page.goto( '/kasa/' );
+};
+
+const openCheckout = async ( page ) => {
+	await addToCart( page, SMALL_BAG );
+	await page
+		.getByRole( 'dialog' )
+		.getByRole( 'link', { name: 'Przejdź do kasy' } )
+		.click();
 	await page.getByRole( 'button', { name: 'Wypełnij za mnie' } ).click();
 };
 
@@ -39,16 +42,17 @@ test( 'a guest pays with test BLIK and sends the parcel to a locker', async ( {
 	page,
 } ) => {
 	await openCheckout( page );
-	await page.getByLabel( /Paczkomat:/ ).check();
+	await page.getByRole( 'radio', { name: /^Paczkomat/ } ).check();
 	await page.getByLabel( 'Miasto, ulica albo kod paczkomatu' ).fill( 'lodz' );
 	await page.getByLabel( /Łódź, ul\. Przykładowa 120/ ).check();
 	await expect( page.getByLabel( 'Ulica i numer' ) ).toBeHidden();
-	await page.getByLabel( 'BLIK', { exact: true } ).check();
+	await page.getByRole( 'radio', { name: 'BLIK' } ).check();
 	await page.getByLabel( 'Kod BLIK' ).fill( '123 456' );
 	await placeOrder( page );
 
 	await expect( page ).toHaveURL( /order-received/ );
 	await expect( page.getByText( 'DEMO-LOD01' ).first() ).toBeVisible();
+	await expect( page.getByRole( 'link', { name: 'Zapłać' } ) ).toBeHidden();
 	await expect( page.getByText( /^Zapłacone\./ ) ).toBeVisible( {
 		timeout: 45_000,
 	} );
@@ -62,12 +66,12 @@ test( 'a guest pays with test BLIK and sends the parcel to a locker', async ( {
 
 test( 'a guest orders by courier and pays on delivery', async ( { page } ) => {
 	await openCheckout( page );
-	await page.getByLabel( /Kurier:/ ).check();
+	await page.getByRole( 'radio', { name: /^Kurier/ } ).check();
 	await expect( page.getByLabel( 'Ulica i numer' ) ).toBeVisible();
 	await expect(
 		page.getByRole( 'group', { name: 'Wybierz paczkomat' } )
 	).toBeHidden();
-	await page.getByLabel( 'Płatność przy odbiorze' ).check();
+	await page.getByRole( 'radio', { name: 'Płatność przy odbiorze' } ).check();
 	await placeOrder( page );
 
 	await expect( page ).toHaveURL( /order-received/ );
@@ -78,14 +82,51 @@ test( 'an order to a locker nobody chose stays in the form', async ( {
 	page,
 } ) => {
 	await openCheckout( page );
-	await page.getByLabel( /Paczkomat:/ ).check();
-	await page.getByLabel( 'Płatność przy odbiorze' ).check();
+	await page.getByRole( 'radio', { name: /^Paczkomat/ } ).check();
+	await page.getByRole( 'radio', { name: 'Płatność przy odbiorze' } ).check();
 	await placeOrder( page );
 
 	await expect(
-		page.getByText( 'Wybierz paczkomat z listy.' )
+		page.getByRole( 'alert' ).getByText( 'Wybierz paczkomat z listy.' )
 	).toBeVisible();
 	await expect( page ).toHaveURL( /kasa/ );
+} );
+
+test( 'a bag in sizes goes to the cart only after choosing one', async ( {
+	page,
+} ) => {
+	await page.goto( FRAME_BAG );
+	const hint = page.getByText( 'Wybierz rozmiar ramy, wtedy' );
+	await expect( hint ).toBeVisible();
+
+	await page.getByRole( 'radio', { name: 'oliwkowy' } ).click();
+	await page.getByRole( 'radio', { name: 'L', exact: true } ).click();
+	await expect( page.getByText( 'Brak w magazynie' ) ).toBeVisible();
+	await page.getByRole( 'radio', { name: 'M', exact: true } ).click();
+	await expect( hint ).toBeHidden();
+	await page.getByRole( 'button', { name: 'Dodaj do koszyka' } ).click();
+
+	await expect( page.getByRole( 'dialog' ) ).toContainText( /oliwkowy.*M/s );
+} );
+
+test( 'the cart counts again after a tap on plus', async ( { page } ) => {
+	await addToCart( page, SMALL_BAG );
+	await page.goto( '/koszyk/' );
+	await page.getByRole( 'button', { name: 'Zwiększ liczbę' } ).click();
+
+	await expect(
+		page.getByRole( 'row', { name: /^Kwota/ } ).getByText( '118,00 zł' )
+	).toBeVisible();
+	await expect( page.getByRole( 'spinbutton' ) ).toHaveValue( '2' );
+} );
+
+test( 'a sold out bag cannot be bought', async ( { page } ) => {
+	await page.goto( '/produkt/torba-podsiodlowa-szczyt/' );
+
+	await expect( page.getByText( 'Brak w magazynie' ) ).toBeVisible();
+	await expect(
+		page.getByRole( 'button', { name: 'Dodaj do koszyka' } )
+	).toBeHidden();
 } );
 
 test( 'nobody reads an order without its key', async ( { request } ) => {

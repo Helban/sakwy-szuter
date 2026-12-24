@@ -2,7 +2,7 @@
 /**
  * BLIK in the Stripe sandbox.
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
 use BlikSandbox\Confirmation;

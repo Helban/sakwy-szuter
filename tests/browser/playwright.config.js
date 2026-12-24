@@ -11,5 +11,7 @@ module.exports = defineConfig( {
 		screenshot: 'only-on-failure',
 		actionTimeout: 8_000,
 	},
-	projects: [ { name: 'phone', use: { ...devices[ 'Pixel 7' ] } } ],
+	projects: [
+		{ name: 'phone', use: { ...devices[ 'Pixel 7' ], locale: 'pl-PL' } },
+	],
 } );

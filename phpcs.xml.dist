@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Sklep WooCommerce">
+<ruleset name="Sakwy Szuter">
 	<description>WordPress Coding Standards for the theme and the plugin, PHP 8.1 as the floor.</description>
 
 	<file>./wp-content</file>
@@ -30,6 +30,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
+				<element value="szuter"/>
 				<element value="polish-checkout"/>
 				<element value="blik-sandbox-gateway"/>
 				<element value="demo-shop-guard"/>
@@ -40,7 +41,7 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="sklep_"/>
+				<element value="szuter_"/>
 				<element value="Shop_"/>
 				<element value="polish_checkout"/>
 				<element value="PolishCheckout"/>

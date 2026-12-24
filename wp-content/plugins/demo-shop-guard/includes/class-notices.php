@@ -34,7 +34,7 @@ final class Notices {
 	 * Draws the strip at the top of every page.
 	 */
 	private function render_strip(): void {
-		printf( '<p class="demo-strip">%s</p>', esc_html__( 'Sklep pokazowy. Zamówienia są na niby, niczego nie wysyłamy.', 'demo-shop-guard' ) );
+		printf( '<p class="demo-strip">%s</p>', esc_html__( 'Sklep pokazowy. Zamówienia na niby, nic nie wysyłamy.', 'demo-shop-guard' ) );
 	}
 
 	/**

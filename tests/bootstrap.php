@@ -2,19 +2,19 @@
 /**
  * PHPUnit bootstrap: loads WooCommerce and the three plugins into the WordPress test suite.
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
-$sklep_tests_dir = getenv( 'WP_TESTS_DIR' );
+$szuter_tests_dir = getenv( 'WP_TESTS_DIR' );
 
-if ( false === $sklep_tests_dir || '' === $sklep_tests_dir ) {
+if ( false === $szuter_tests_dir || '' === $szuter_tests_dir ) {
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- WordPress is not loaded yet.
 	fwrite( STDERR, "WP_TESTS_DIR is not set. Run the suite with `composer test`, which runs it inside wp-env.\n" );
 	exit( 1 );
 }
 
 require_once dirname( __DIR__ ) . '/vendor/yoast/phpunit-polyfills/phpunitpolyfills-autoload.php';
-require_once $sklep_tests_dir . '/includes/functions.php';
+require_once $szuter_tests_dir . '/includes/functions.php';
 
 define( 'BLIK_SANDBOX_STRIPE_KEY', 'sk_test_made_up_for_tests' );
 
@@ -39,5 +39,5 @@ tests_add_filter(
 	}
 );
 
-require_once $sklep_tests_dir . '/includes/bootstrap.php';
+require_once $szuter_tests_dir . '/includes/bootstrap.php';
 require_once __DIR__ . '/integration/class-shop-test-case.php';

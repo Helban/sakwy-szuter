@@ -2,7 +2,7 @@
 /**
  * Limits and data protection of the public demo.
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
 use DemoShop\Data_Retention;
@@ -159,9 +159,30 @@ final class Test_Demo_Limits extends Shop_Test_Case {
 			'checkout'             => array( '/wc/store/v1/checkout', true ),
 			'checkout, no version' => array( '/wc/store/checkout', true ),
 			'paying for an order'  => array( '/wc/store/v1/checkout/12', true ),
-			'many at once'         => array( '/wc/store/v1/batch', true ),
 			'products'             => array( '/wc/store/v1/products', false ),
 		);
+	}
+
+	public function test_api_takes_no_orders_hidden_in_a_batch(): void {
+		add_filter( 'woocommerce_store_api_disable_nonce_check', '__return_true' );
+		$batch = new WP_REST_Request( 'POST', '/wc/store/v1/batch' );
+		$batch->set_header( 'content-type', 'application/json' );
+		$batch->set_body(
+			wp_json_encode(
+				array(
+					'requests' => array(
+						array(
+							'method' => 'POST',
+							'path'   => '/wc/store/v1/checkout',
+						),
+					),
+				)
+			)
+		);
+
+		$replies = rest_do_request( $batch )->get_data();
+
+		$this->assertSame( 403, $replies['responses'][0]['status'] ?? $replies );
 	}
 
 	public function test_no_mail_leaves_the_site(): void {

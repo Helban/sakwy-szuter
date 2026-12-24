@@ -1,0 +1,279 @@
+/**
+ * Theme Name:        Sakwy Szuter
+ * Description:       Block theme of a WooCommerce shop with bicycle bags.
+ * Version:           0.1.0
+ * Author:            Adam Kramarczyk
+ * Author URI:        https://helban.dev
+ * Text Domain:       szuter
+ * Requires at least: 7.1
+ * Tested up to:      7.2
+ * Requires PHP:      8.1
+ * License:           GNU General Public License v2.0 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ */
+
+html {
+	scrollbar-gutter: stable;
+}
+
+body {
+	--ink: var(--wp--preset--color--forest);
+	--accent: var(--wp--preset--color--signal);
+	--quiet: var(--wp--preset--color--moss);
+	--field: var(--wp--preset--color--mist);
+	--line: #cdd6ce;
+	--gutter: var(--wp--style--root--padding-left, 1rem);
+	--radius: 6px;
+
+	-webkit-font-smoothing: antialiased;
+}
+
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+}
+
+.wp-site-blocks > main {
+	flex: 1;
+	padding-block: 1rem var(--wp--preset--spacing--60);
+}
+
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+.demo-strip {
+	margin: 0;
+	padding: 0.4rem 1rem;
+	background: var(--ink);
+	color: #fff;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	text-align: center;
+}
+
+/* Header */
+
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 0 2.25rem;
+	min-height: 4.75rem;
+	padding-inline: var(--gutter);
+	background: #fff;
+}
+
+.site-header > * {
+	margin-block: 0;
+}
+
+.site-header .wp-block-site-title a {
+	font-size: 1.65rem;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	white-space: nowrap;
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-header > nav {
+	margin-inline-end: auto;
+	font-weight: 600;
+}
+
+.site-header .wp-block-navigation__container {
+	column-gap: 1.75rem;
+}
+
+.site-header .wp-block-navigation-item__content {
+	padding-block: 0.75rem;
+}
+
+.site-header .wp-block-navigation-item__content:hover,
+.site-header .current-menu-item > .wp-block-navigation-item__content {
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.45em;
+	text-decoration-color: var(--accent);
+}
+
+.site-header .back-to-cart {
+	margin-inline-start: auto;
+	font-weight: 600;
+}
+
+@media (max-width: 899.98px) {
+
+	.site-header {
+		gap: 0 0.75rem;
+		min-height: 3.75rem;
+	}
+
+	.site-header .wp-block-site-title {
+		margin-inline-end: auto;
+	}
+
+	.site-header .wp-block-site-title a {
+		font-size: 1.35rem;
+	}
+
+	/* The menu button stays at the edge, where the thumb expects it. */
+	.site-header > nav {
+		order: 1;
+		margin-inline-end: 0;
+	}
+}
+
+/* Which colour and size was chosen, wherever a product is listed. */
+dl.variation {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.35rem;
+	margin: 0.15rem 0 0;
+	font-size: 0.9375rem;
+	font-weight: 450;
+	color: var(--quiet);
+}
+
+dl.variation :is(dt, dd, p) {
+	margin: 0;
+}
+
+dl.variation dd:not(:last-child) {
+	margin-inline-end: 0.5rem;
+}
+
+/* Footer */
+
+.site-footer {
+	padding: 3rem var(--gutter) 2rem;
+	background: var(--ink);
+	color: #fff;
+}
+
+.site-footer a {
+	color: inherit;
+}
+
+.site-footer .columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 2rem 3rem;
+	max-width: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+}
+
+.site-footer .columns > *,
+.site-footer p {
+	margin: 0;
+}
+
+.site-footer .wp-block-site-title {
+	font-size: 1.5rem;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+}
+
+.site-footer .wp-block-site-title a {
+	text-decoration: none;
+}
+
+.site-footer .links a {
+	display: inline-block;
+	padding-block: 0.35rem;
+}
+
+/* Shared pieces */
+
+.wp-block-woocommerce-breadcrumbs,
+.woocommerce-breadcrumb {
+	font-size: 0.9375rem;
+	color: var(--quiet);
+}
+
+.woocommerce-breadcrumb a {
+	color: inherit;
+	display: inline-block;
+	padding-block: 0.6rem;
+}
+
+.button,
+.wc-block-components-button:not(.is-link),
+.wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.25rem;
+	box-sizing: border-box;
+	padding: 0.875rem 1.5rem;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: #fff;
+	font: 700 1.0625rem/1.2 var(--wp--preset--font-family--text);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.button:hover,
+.wc-block-components-button:not(.is-link):hover,
+.wp-element-button:hover {
+	background: var(--ink);
+	color: #fff;
+}
+
+.button:disabled,
+.wp-element-button:disabled,
+.wp-element-button[aria-disabled="true"] {
+	background: var(--line);
+	color: var(--quiet);
+	cursor: not-allowed;
+}
+
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.wc-block-components-notice-banner {
+	box-sizing: border-box;
+	margin: 0 0 1.5rem;
+	padding: 0.95rem 1.25rem;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--field);
+	color: var(--ink);
+	font-size: 1rem;
+	list-style: none;
+}
+
+.woocommerce-error,
+.wc-block-components-notice-banner.is-error {
+	background: #fde6de;
+	color: #7c1f02;
+}
+
+.wc-block-components-notice-banner > svg {
+	display: none;
+}
+
+.wc-block-components-notice-banner__content a,
+.woocommerce-error a {
+	color: inherit;
+}

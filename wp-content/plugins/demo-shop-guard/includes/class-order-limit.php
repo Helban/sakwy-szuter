@@ -70,7 +70,8 @@ final class Order_Limit {
 
 	/**
 	 * Closes the second way to the checkout, which the shop's pages do not use and which knows
-	 * nothing about the limit.
+	 * nothing about the limit. Requests sent in a batch come through here one by one, so the
+	 * batch itself stays open: the product page adds to the cart with it.
 	 *
 	 * @param mixed           $reply   Answer prepared by somebody else, or null.
 	 * @param \WP_REST_Server $server  Server.
@@ -78,11 +79,14 @@ final class Order_Limit {
 	 * @return mixed
 	 */
 	private function close_api_checkout( mixed $reply, \WP_REST_Server $server, WP_REST_Request $request ): mixed {
-		$is_api_checkout = 1 === preg_match( '#^/wc/store(/v\d+)?/(checkout|batch)\b#i', $request->get_route() );
+		if ( 1 !== preg_match( '#^/wc/store(/v\d+)?/checkout\b#i', $request->get_route() ) ) {
+			return $reply;
+		}
 
-		return $is_api_checkout
-			? new WP_Error( 'demo_shop_closed', __( 'Zamówienie w sklepie pokazowym można złożyć tylko przez stronę kasy.', 'demo-shop-guard' ), array( 'status' => 403 ) )
-			: $reply;
+		$refusal = __( 'Zamówienie w sklepie pokazowym można złożyć tylko przez stronę kasy.', 'demo-shop-guard' );
+
+		// A ready answer, because WordPress fails on an error object when the request came in a batch.
+		return rest_convert_error_to_response( new WP_Error( 'demo_shop_closed', $refusal, array( 'status' => 403 ) ) );
 	}
 
 	/**

@@ -26,6 +26,7 @@ final class Plugin {
 		add_filter( 'woocommerce_shipping_methods', self::add_shipping_methods( ... ) );
 
 		( new Form_Fields() )->register();
+		( new Delivery_Section() )->register();
 		( new Point_Picker( $this->plugin_file, self::points() ) )->register();
 		( new Order_Point( self::points() ) )->register();
 	}

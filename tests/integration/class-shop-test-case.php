@@ -2,7 +2,7 @@
 /**
  * Base of the tests that need a shop with a product.
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
 /**

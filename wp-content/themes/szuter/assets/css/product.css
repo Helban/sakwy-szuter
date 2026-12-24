@@ -1,0 +1,285 @@
+.product-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 1.5rem clamp(1.5rem, 4vw, 4.5rem);
+	align-items: start;
+}
+
+.product-top > *,
+.product-more > * {
+	margin: 0;
+}
+
+.product-top .wc-block-product-gallery {
+	position: sticky;
+	top: 1rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.6rem;
+	max-width: none;
+}
+
+.product-top .wc-block-product-gallery-large-image :is(.wc-block-components-product-image, .wc-block-product-gallery-large-image__wrapper) {
+	margin: 0;
+	padding: 0;
+}
+
+.product-top .wc-block-product-gallery-large-image,
+.product-top .wc-block-product-gallery-large-image__container {
+	border-radius: var(--radius);
+}
+
+.product-top .wc-block-product-gallery-large-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover !important;
+	aspect-ratio: auto !important;
+}
+
+.product-top .wc-block-product-gallery-large-image .wc-block-components-product-image {
+	width: 100%;
+	aspect-ratio: 1 / 1.08 !important;
+}
+
+/* WooCommerce guesses the direction of the strip from the photo's shape,
+   with selectors longer than any here. */
+.product-top .wc-block-product-gallery .wc-block-product-gallery-thumbnails {
+	width: auto !important;
+	max-width: none !important;
+	height: auto !important;
+	flex-direction: row !important;
+}
+
+.product-top .wc-block-product-gallery .wc-block-product-gallery-thumbnails__scrollable {
+	flex-direction: row !important;
+	gap: 0.6rem;
+	height: auto;
+}
+
+.product-top .wc-block-product-gallery .wc-block-product-gallery-thumbnails__thumbnail {
+	flex: 0 0 min(6.5rem, 22%);
+	height: auto;
+}
+
+.product-top .wc-block-product-gallery-thumbnails__thumbnail__image {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.product-buy h1 {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.product-buy .wp-block-post-excerpt {
+	margin-block: 0.9rem 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.45;
+}
+
+.product-buy .wp-block-post-excerpt p {
+	margin: 0;
+}
+
+.product-buy .wp-block-woocommerce-product-price {
+	margin-block: 1.4rem 0;
+	font-size: 2.1rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.product-buy .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wp-block-group {
+	margin-block: 1.25rem 0 !important;
+}
+
+.product-buy .wc-block-add-to-cart-with-options-variation-selector-attribute-name {
+	font-weight: 700;
+}
+
+.product-buy .wc-block-product-filter-chips__items {
+	gap: 0.5rem;
+}
+
+.product-buy .wc-block-product-filter-chips__item {
+	min-width: 3.25rem;
+	min-height: 3rem;
+	padding: 0.6rem 1rem;
+	border: 2px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--ink);
+	font: 600 1rem/1.2 var(--wp--preset--font-family--text);
+	justify-content: center;
+}
+
+.product-buy .wc-block-product-filter-chips__item:hover {
+	border-color: var(--ink);
+}
+
+.product-buy .wc-block-product-filter-chips__item[aria-checked="true"] {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: #fff;
+}
+
+.product-buy .wc-block-product-filter-chips__item:disabled {
+	color: var(--quiet);
+	text-decoration: line-through;
+	opacity: 1;
+	background: var(--field);
+}
+
+.product-buy .wp-block-woocommerce-add-to-cart-with-options > .wp-block-group:last-of-type {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0.75rem;
+	margin-block-start: 1.4rem;
+}
+
+.product-buy .wc-block-components-product-button,
+.product-buy .wc-block-components-product-button .wp-element-button {
+	flex: 1;
+	width: 100%;
+	margin: 0;
+}
+
+.product-buy .quantity {
+	display: flex;
+	margin: 0;
+	border: 2px solid var(--line);
+	border-radius: var(--radius);
+}
+
+.product-buy .quantity input.qty {
+	width: 2.75rem;
+	min-height: 3rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: 700 1.0625rem/1 var(--wp--preset--font-family--text);
+	text-align: center;
+	appearance: textfield;
+}
+
+.product-buy .quantity button {
+	width: 2.75rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.25rem;
+	cursor: pointer;
+}
+
+.product-buy .wp-block-woocommerce-add-to-cart-with-options .wp-element-button.disabled {
+	background: var(--field);
+	color: var(--quiet);
+}
+
+.product-buy .wc-block-product-stock-indicator,
+.product-buy .wc-block-components-product-stock-indicator {
+	margin-block: 1.25rem 0 !important;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+/* Says why the button does not work yet. */
+.choose-first {
+	display: none;
+	margin-block: 0.75rem 0;
+	font-weight: 600;
+}
+
+.product-buy:has(.single_add_to_cart_button.disabled) .choose-first {
+	display: block;
+}
+
+.promises {
+	margin-block: 1.75rem 0;
+	padding: 1.1rem 1.25rem;
+	border-radius: var(--radius);
+	background: var(--field);
+	list-style: none;
+}
+
+.promises li + li {
+	margin-block-start: 0.6rem;
+}
+
+.product-more {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 2.5rem clamp(1.5rem, 4vw, 4.5rem);
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.product-more h2 {
+	margin: 0 0 1rem;
+}
+
+.product-more .wp-block-post-content p {
+	max-width: 40rem;
+	margin-block: 0 1rem;
+}
+
+.facts table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 0;
+}
+
+.facts :is(th, td) {
+	padding: 0.7rem 0;
+	border: 0;
+	border-block-end: 1px solid var(--line);
+	font-style: normal;
+	text-align: start;
+	vertical-align: top;
+	background: none;
+}
+
+.facts th {
+	width: 9.5rem;
+	padding-inline-end: 1rem;
+	font-weight: 450;
+	color: var(--quiet);
+}
+
+.facts td {
+	font-weight: 600;
+}
+
+.facts td p {
+	margin: 0;
+}
+
+@media (max-width: 781.98px) {
+
+	.product-top,
+	.product-more {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.product-top .wc-block-product-gallery {
+		position: static;
+	}
+
+	/* On a phone the photo runs from edge to edge. */
+	.product-top .wc-block-product-gallery-large-image {
+		width: auto;
+		margin-inline: calc(-1 * var(--gutter));
+	}
+
+	.product-top .wc-block-product-gallery-large-image,
+	.product-top .wc-block-product-gallery-large-image__container {
+		border-radius: 0;
+	}
+
+	.product-top .wc-block-product-gallery-large-image .wc-block-components-product-image {
+		aspect-ratio: 1 / 1 !important;
+	}
+}

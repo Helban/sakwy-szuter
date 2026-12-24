@@ -4,7 +4,7 @@
  *
  * Run with: wp eval-file shop-settings.php --user=admin
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -32,8 +32,11 @@ const SHOP_OPTIONS = array(
 	'woocommerce_checkout_company_field'                => 'hidden',
 	'woocommerce_checkout_address_2_field'              => 'hidden',
 	'woocommerce_enable_order_comments'                 => 'no',
+	'woocommerce_checkout_privacy_policy_text'          => 'Co robimy z danymi, opisuje [privacy_policy].',
 	'woocommerce_enable_reviews'                        => 'no',
 	'woocommerce_enable_coupons'                        => 'no',
+	'woocommerce_ship_to_destination'                   => 'billing_only',
+	'woocommerce_stock_format'                          => 'low_amount',
 	'woocommerce_manage_stock'                          => 'yes',
 	'woocommerce_hold_stock_minutes'                    => '60',
 	'woocommerce_coming_soon'                           => 'no',
@@ -47,6 +50,10 @@ const SHOP_OPTIONS = array(
 	'timezone_string'                                   => 'Europe/Warsaw',
 	'date_format'                                       => 'j F Y',
 	'permalink_structure'                               => '/%postname%/',
+	'woocommerce_permalinks'                            => array(
+		'product_base'  => 'produkt',
+		'category_base' => 'kategoria',
+	),
 );
 
 const SHOP_PAGES = array(
@@ -68,7 +75,7 @@ const SHOP_PAGES = array(
  * Creates the pages WooCommerce sends customers to. The classic cart and checkout: they arrive
  * as ready HTML, which a phone shows sooner than the block versions.
  */
-function sklep_set_up_pages(): void {
+function szuter_set_up_pages(): void {
 	foreach ( SHOP_PAGES as $name => $page ) {
 		$page_id = wp_insert_post(
 			array(
@@ -93,7 +100,7 @@ function sklep_set_up_pages(): void {
 /**
  * One zone for Poland with a locker and a courier.
  */
-function sklep_set_up_delivery(): void {
+function szuter_set_up_delivery(): void {
 	foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
 		WC_Shipping_Zones::delete_zone( $zone['zone_id'] );
 	}
@@ -127,7 +134,7 @@ function sklep_set_up_delivery(): void {
 /**
  * Test BLIK, and cash on delivery as the way that works when Stripe does not answer.
  */
-function sklep_set_up_payments(): void {
+function szuter_set_up_payments(): void {
 	update_option(
 		'woocommerce_blik_sandbox_settings',
 		array(
@@ -158,7 +165,7 @@ function sklep_set_up_payments(): void {
 /**
  * The basic Polish VAT rate, added once.
  */
-function sklep_set_up_vat(): void {
+function szuter_set_up_vat(): void {
 	if ( ! WC_Tax::find_rates( array( 'country' => 'PL' ) ) ) {
 		WC_Tax::_insert_tax_rate(
 			array(
@@ -181,10 +188,10 @@ array_map( 'update_option', array_keys( SHOP_OPTIONS ), SHOP_OPTIONS );
 // WordPress installs an example post and page.
 array_map( 'wp_delete_post', array( 1, 2 ), array( true, true ) );
 
-sklep_set_up_pages();
-sklep_set_up_delivery();
-sklep_set_up_payments();
-sklep_set_up_vat();
+szuter_set_up_pages();
+szuter_set_up_delivery();
+szuter_set_up_payments();
+szuter_set_up_vat();
 flush_rewrite_rules();
 
 WP_CLI::success( 'Shop settings saved.' );

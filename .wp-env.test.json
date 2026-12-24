@@ -9,7 +9,9 @@
 		"./wp-content/plugins/blik-sandbox-gateway",
 		"./wp-content/plugins/demo-shop-guard"
 	],
-	"themes": [],
+	"themes": [
+		"./wp-content/themes/szuter"
+	],
 	"port": 8871,
 	"mappings": {
 		"project": "."

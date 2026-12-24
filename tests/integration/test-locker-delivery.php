@@ -2,7 +2,7 @@
 /**
  * Delivery to a parcel locker.
  *
- * @package SklepWooCommerce
+ * @package SakwySzuter
  */
 
 use PolishCheckout\Order_Point;

@@ -23,23 +23,12 @@ final class Point_Picker {
 	public function __construct( private readonly string $plugin_file, private readonly Points $points ) {}
 
 	/**
-	 * Hooks into the order form. A theme decides where the list stands by calling the
-	 * `polish_checkout_point_picker` action; without that it stands above the order summary.
+	 * Hooks into the order form.
 	 */
 	public function register(): void {
-		add_action( 'polish_checkout_point_picker', $this->render( ... ) );
-		add_action( 'woocommerce_checkout_before_order_review_heading', $this->render_unless_placed( ... ) );
+		add_action( 'polish_checkout_after_deliveries', $this->render( ... ) );
 		add_action( 'woocommerce_after_checkout_validation', $this->check( ... ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', $this->enqueue( ... ) );
-	}
-
-	/**
-	 * Draws the list in its default place.
-	 */
-	private function render_unless_placed(): void {
-		if ( ! did_action( 'polish_checkout_point_picker' ) ) {
-			do_action( 'polish_checkout_point_picker' );
-		}
 	}
 
 	/**

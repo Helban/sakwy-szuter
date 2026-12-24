@@ -26,6 +26,24 @@ final class Form_Fields {
 		add_action( 'woocommerce_after_checkout_validation', $this->check_phone( ... ), 10, 2 );
 		add_filter( 'woocommerce_order_button_text', static fn (): string => __( 'Zamawiam z obowiązkiem zapłaty', 'polish-checkout' ) );
 		add_filter( 'woocommerce_cart_needs_shipping_address', '__return_false' );
+		add_filter( 'gettext_woocommerce', $this->reword( ... ), 10, 2 );
+		// Mistakes would name "Płatność E-mail" instead of the label the customer sees.
+		add_filter( 'gettext_with_context_woocommerce', static fn ( string $translation, string $original ): string => 'Billing %s' === $original ? '%s' : $translation, 10, 2 );
+	}
+
+	/**
+	 * Changes headings that make sense only where a bill is paid with a card.
+	 *
+	 * @param string $translation Polish text.
+	 * @param string $original    English text.
+	 */
+	private function reword( string $translation, string $original ): string {
+		return match ( $original ) {
+			'Billing details', 'Billing address', 'Billing &amp; Shipping' => __( 'Twoje dane', 'polish-checkout' ),
+			'Shipping:'           => __( 'Dostawa:', 'polish-checkout' ),
+			'Proceed to checkout' => __( 'Przejdź do kasy', 'polish-checkout' ),
+			default               => $translation,
+		};
 	}
 
 	/**
@@ -64,7 +82,7 @@ final class Form_Fields {
 			array(
 				'priority'          => 30,
 				'required'          => true,
-				'label'             => __( 'Telefon', 'polish-checkout' ),
+				'label'             => __( 'Numer telefonu', 'polish-checkout' ),
 				'description'       => __( 'Kurier albo paczkomat wyśle na niego SMS.', 'polish-checkout' ),
 				'custom_attributes' => array( 'inputmode' => 'tel' ),
 			)
