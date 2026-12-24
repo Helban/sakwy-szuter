@@ -102,3 +102,22 @@ test( 'a bag from the bike goes to the cart in the chosen size', async ( {
 	await expect( row ).toContainText( 'pomarańczowy' );
 	await expect( row ).toContainText( 'L' );
 } );
+
+test( 'every photo stays in the strip after choosing a colour', async ( {
+	page,
+} ) => {
+	await page.goto( '/produkt/rolka-na-kierownice-polonina/' );
+	const strip = page.locator(
+		'.wc-block-product-gallery-thumbnails__thumbnail:visible'
+	);
+	await expect( strip ).toHaveCount( 2 );
+
+	await page.getByRole( 'radio', { name: 'grafitowy' } ).click();
+	await expect(
+		page.locator( '[role="option"][tabindex="0"]' )
+	).toHaveAttribute( 'alt', /grafitowy/ );
+
+	// The strip collapses a moment after the photo changes, so an early look proves nothing.
+	await page.waitForTimeout( 700 );
+	await expect( strip ).toHaveCount( 2 );
+} );

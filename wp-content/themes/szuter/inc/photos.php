@@ -52,3 +52,16 @@ add_filter(
 	10,
 	2
 );
+
+// With a colour chosen WooCommerce leaves out the main photo of the product. A bag in two colours
+// is left with one photo, so the strip disappears and the page jumps. Here every photo stays.
+add_filter(
+	'woocommerce_product_variation_get_gallery_image_ids',
+	static function ( array $photos, WC_Product_Variation $variation ): array {
+		$bag = $photos || is_admin() ? null : wc_get_product( $variation->get_parent_id() );
+
+		return $bag instanceof WC_Product ? array( $bag->get_image_id(), ...$bag->get_gallery_image_ids() ) : $photos;
+	},
+	10,
+	2
+);
