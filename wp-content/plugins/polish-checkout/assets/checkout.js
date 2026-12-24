@@ -60,6 +60,7 @@
 	picker.addEventListener( 'change', () => {
 		picker.removeAttribute( 'aria-invalid' );
 		picker.removeAttribute( 'aria-describedby' );
+		document.getElementById( 'locker-picker_description' )?.remove();
 	} );
 	search.addEventListener( 'input', filterLockers );
 	search.addEventListener( 'keydown', ( event ) => {

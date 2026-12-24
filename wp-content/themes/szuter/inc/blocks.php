@@ -9,12 +9,14 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/packed-bike.php';
 require_once __DIR__ . '/product-facts.php';
+require_once __DIR__ . '/see-also.php';
 require_once __DIR__ . '/trips.php';
 
 const SZUTER_BLOCKS = array(
 	'delivery-prices' => array( 'Ceny dostawy', 'szuter_render_delivery_prices' ),
 	'packed-bike'     => array( 'Rower z torbami', 'szuter_render_packed_bike' ),
 	'product-facts'   => array( 'Wymiary i materiał', 'szuter_render_product_facts' ),
+	'see-also'        => array( 'Zobacz też', 'szuter_render_see_also' ),
 	'trips'           => array( 'Zestawy na wyjazd', 'szuter_render_trips' ),
 );
 

@@ -34,8 +34,13 @@ body {
 	min-height: 100svh;
 }
 
-.wp-site-blocks > main {
+/* On a product page WooCommerce puts one more box around it. */
+.wp-site-blocks > main,
+.wp-site-blocks > .product {
 	flex: 1;
+}
+
+.wp-site-blocks main {
 	padding-block: 1rem var(--wp--preset--spacing--60);
 }
 
@@ -150,6 +155,25 @@ p {
 }
 
 @media (max-width: 899.98px) {
+
+	/* An open search takes its own row; beside the logo it hides the cart. */
+	.site-header {
+		position: relative;
+	}
+
+	.site-header .bag-search:not(.wp-block-search__searchfield-hidden) {
+		position: absolute;
+		z-index: 5;
+		inset: 100% 0 auto;
+		padding: 0.6rem var(--gutter);
+		background: #fff;
+		box-shadow: 0 6px 12px rgb(29 43 34 / 0.15);
+	}
+
+	.bag-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+		flex: 1;
+		min-width: 0;
+	}
 
 	.site-header {
 		gap: 0 0.75rem;
@@ -307,10 +331,15 @@ dl.variation dd:not(:last-child) {
 	cursor: not-allowed;
 }
 
+/* The cart has its own page here, so the icon beside it would leave a hole. */
+.woocommerce-cart .site-header .wc-block-mini-cart {
+	display: none;
+}
+
 .woocommerce-message,
 .woocommerce-info,
 .woocommerce-error,
-.wc-block-components-notice-banner {
+.wp-site-blocks .wc-block-components-notice-banner {
 	box-sizing: border-box;
 	margin: 0 0 1.5rem;
 	padding: 0.95rem 1.25rem;
@@ -323,7 +352,7 @@ dl.variation dd:not(:last-child) {
 }
 
 .woocommerce-error,
-.wc-block-components-notice-banner.is-error {
+.wp-site-blocks .wc-block-components-notice-banner.is-error {
 	background: #fde6de;
 	color: #7c1f02;
 }

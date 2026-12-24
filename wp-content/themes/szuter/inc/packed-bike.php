@@ -82,7 +82,7 @@ function szuter_render_packed_bike(): string {
 			</div>
 			<div class="packed-bike__words">
 				<h1><?php esc_html_e( 'Spakuj rower na trzy dni', 'szuter' ); ?></h1>
-				<p><?php esc_html_e( 'Dotknij ceny na zdjęciu, żeby zobaczyć torbę.', 'szuter' ); ?></p>
+				<p><?php esc_html_e( 'Wybierz cenę na zdjęciu, a pokażemy torbę.', 'szuter' ); ?></p>
 			</div>
 		</div>
 		<div class="packed-bike__cards" aria-live="polite">
@@ -134,6 +134,7 @@ function szuter_render_bag_card( WC_Product $bag, string $sku, int $index ): voi
 		<p><?php echo esc_html( wp_strip_all_tags( $bag->get_short_description() ) ); ?></p>
 		<form method="post" action="<?php echo esc_url( wc_get_cart_url() ); ?>">
 			<?php szuter_render_bag_choice( $bag ); ?>
+			<p class="bag-card__hint" role="alert" hidden><?php esc_html_e( 'Najpierw wybierz rozmiar ramy.', 'szuter' ); ?></p>
 			<strong class="bag-card__price"><?php echo esc_html( szuter_round_price( $bag ) ); ?></strong>
 			<button type="submit" class="button" name="add-to-cart" value="<?php echo esc_attr( (string) $bag->get_id() ); ?>"><?php esc_html_e( 'Do koszyka', 'szuter' ); ?></button>
 		</form>

@@ -110,15 +110,18 @@ final class Point_Picker {
 		$url    = plugins_url( 'assets/', $this->plugin_file );
 
 		wp_enqueue_style( 'polish-checkout', $url . 'checkout.css', array(), (string) filemtime( $assets . 'checkout.css' ) );
-		wp_enqueue_script(
-			'polish-checkout',
-			$url . 'checkout.js',
-			array( 'wc-checkout' ),
-			(string) filemtime( $assets . 'checkout.js' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
+
+		foreach ( array( 'checkout', 'checkout-errors' ) as $script ) {
+			wp_enqueue_script(
+				"polish-$script",
+				"$url$script.js",
+				array( 'wc-checkout' ),
+				(string) filemtime( "$assets$script.js" ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 }

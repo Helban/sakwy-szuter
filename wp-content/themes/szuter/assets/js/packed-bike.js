@@ -29,4 +29,21 @@ prices.forEach( ( price ) =>
 	} )
 );
 
+// A sentence under the sizes instead of the browser's own bubble, which covers the price.
+cards.forEach( ( card ) => {
+	const form = card.querySelector( 'form' );
+	const hint = card.querySelector( '.bag-card__hint' );
+
+	form.noValidate = true;
+	form.addEventListener( 'submit', ( event ) => {
+		if ( ! form.checkValidity() ) {
+			event.preventDefault();
+			hint.hidden = false;
+		}
+	} );
+	form.addEventListener( 'change', () => {
+		hint.hidden = true;
+	} );
+} );
+
 show( cards[ 0 ]?.dataset.bag );

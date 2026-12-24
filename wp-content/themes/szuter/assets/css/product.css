@@ -158,6 +158,14 @@
 	margin: 0;
 }
 
+.product-buy .wp-block-add-to-cart-with-options-quantity-selector {
+	border: 0;
+}
+
+.product-buy .quantity::after {
+	display: none;
+}
+
 .product-buy .quantity {
 	display: flex;
 	margin: 0;
@@ -195,8 +203,57 @@
 .product-buy .wc-block-product-stock-indicator,
 .product-buy .wc-block-components-product-stock-indicator {
 	margin-block: 1.25rem 0 !important;
+	font-size: 1.125rem;
 	font-weight: 700;
 	color: var(--ink);
+}
+
+.product-buy .wc-block-components-product-stock-indicator--out-of-stock {
+	padding: 0.9rem 1.25rem;
+	border-radius: var(--radius);
+	background: #fde6de;
+	color: #7c1f02;
+}
+
+.see-also {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.see-also h2 {
+	margin: 0 0 1.25rem;
+}
+
+.see-also ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.see-also a {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.see-also img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-block-end: 0.7rem;
+	border-radius: var(--radius);
+}
+
+.see-also strong {
+	display: block;
+	line-height: 1.3;
+}
+
+.see-also a:hover strong {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 /* Says why the button does not work yet. */
@@ -273,6 +330,10 @@
 }
 
 @media (max-width: 781.98px) {
+
+	.see-also ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 
 	.product-top,
 	.product-more {

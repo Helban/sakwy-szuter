@@ -27,6 +27,16 @@
 	border-radius: 4px;
 }
 
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+}
+
+.wc-block-mini-cart__drawer .wc-block-cart-item__remove-link {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+}
+
 .wc-block-mini-cart__footer-actions {
 	flex-direction: column-reverse;
 }

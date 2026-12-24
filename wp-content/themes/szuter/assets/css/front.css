@@ -82,7 +82,7 @@
 	box-sizing: border-box;
 	width: max(46rem, 44%);
 	padding: clamp(1.5rem, 5vh, 3.25rem) 0 9rem var(--start);
-	background: radial-gradient(95% 100% at 0 0, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.55) 45%, transparent);
+	background: radial-gradient(100% 100% at 0 0, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.72) 50%, transparent);
 	pointer-events: none;
 }
 
@@ -158,6 +158,13 @@
 	margin-inline-end: 0.5rem;
 	padding: 0;
 	color: var(--quiet);
+}
+
+.bag-card__hint {
+	flex: 1 0 100%;
+	margin: 0 !important;
+	font-weight: 700;
+	color: #7c1f02;
 }
 
 .bag-card__sizes label {

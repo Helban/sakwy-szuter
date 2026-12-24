@@ -92,6 +92,23 @@ test( 'an order to a locker nobody chose stays in the form', async ( {
 	await expect( page ).toHaveURL( /kasa/ );
 } );
 
+test( 'mistakes disappear from the list once they are corrected', async ( {
+	page,
+} ) => {
+	await addToCart( page, SMALL_BAG );
+	await page.goto( '/kasa/' );
+	await placeOrder( page );
+	const mistakes = page.getByRole( 'alert' ).getByRole( 'listitem' );
+	await expect( mistakes ).toHaveCount( 7 );
+
+	await page.getByRole( 'button', { name: 'Wypełnij za mnie' } ).click();
+	await expect( mistakes ).toHaveText( [ /Kod BLIK/, /Wybierz paczkomat/ ] );
+
+	await page.getByRole( 'radio', { name: /^Kurier/ } ).check();
+	await page.getByLabel( 'Kod BLIK' ).fill( '123456' );
+	await expect( page.getByRole( 'alert' ) ).toHaveCount( 0 );
+} );
+
 test( 'an order waits for consent to the terms', async ( { page } ) => {
 	await openCheckout( page );
 	await page.getByRole( 'radio', { name: /^Kurier/ } ).check();

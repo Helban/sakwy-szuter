@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 const SZUTER_TRIPS = array(
 	'Jeden dzień' => array( 'SZ-KLADKA', 'SZ-KAMYK' ),
-	'Weekend'     => array( 'SZ-KLADKA', 'SZ-MIEDZA', 'SZ-GRAN' ),
+	'Trzy dni'    => array( 'SZ-KLADKA', 'SZ-MIEDZA', 'SZ-GRAN' ),
 	'Tydzień'     => array( 'SZ-DOLINA-2', 'SZ-TOBOL', 'SZ-PRZELECZ' ),
 );
 
